@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sam Burns Coaching - Premium Ironman Coaching in Bangkok</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            padding: 40px 20px;
+            line-height: 1.6;
+            color: #1a365d;
+        }
+
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .pricing-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0f2557;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .pricing-header .subtitle {
+            font-size: 1.125rem;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+
+        .pricing-header .tagline {
+            font-size: 0.95rem;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 32px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.08), 0 16px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .pricing-card.featured {
+            border-color: #0f2557;
+            background: linear-gradient(135deg, #0f2557 0%, #1a365d 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-4px);
+        }
+
+        .pricing-card.featured .tier-name,
+        .pricing-card.featured .price,
+        .pricing-card.featured .price-currency,
+        .pricing-card.featured .price-period,
+        .pricing-card.featured .best-for-label,
+        .pricing-card.featured .best-for-text,
+        .pricing-card.featured .features li {
+            color: white;
+        }
+
+        .pricing-card.featured .feature-checkmark {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ef4444;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+        }
+
+        .tier-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f2557;
+            margin-bottom: 16px;
+        }
+
+        .price-container {
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .pricing-card.featured .price-container {
+            border-bottom-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #0f2557;
+            line-height: 1;
+        }
+
+        .price-currency {
+            font-size: 1.5rem;
+            vertical-align: super;
+            margin-right: 4px;
+            color: #4a5568;
+        }
+
+        .price-period {
+            font-size: 1rem;
+            color: #718096;
+            font-weight: 500;
+            margin-left: 4px;
+        }
+
+        .best-for {
+            background: rgba(15, 37, 87, 0.05);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+        }
+
+        .pricing-card.featured .best-for {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .best-for-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #4a5568;
+            margin-bottom: 6px;
+        }
+
+        .best-for-text {
+            font-size: 0.9rem;
+            color: #1a365d;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .features li {
+            padding: 12px 0;
+            display: flex;
+            align-items: flex-start;
+            color: #2d3748;
+            font-size: 0.95rem;
+        }
+
+        .feature-checkmark {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(15, 37, 87, 0.1);
+            color: #0f2557;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .pricing-card:not(.featured) .cta-button {
+            background: #0f2557;
+            color: white;
+        }
+
+        .pricing-card:not(.featured) .cta-button:hover {
+            background: #1a365d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 37, 87, 0.3);
+        }
+
+        .pricing-card.featured .cta-button {
+            background: white;
+            color: #0f2557;
+        }
+
+        .pricing-card.featured .cta-button:hover {
+            background: #fafafa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+        }
+
+        .additional-info {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .additional-info h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f2557;
+            margin-bottom: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(15, 37, 87, 0.1);
+            color: #0f2557;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+            font-weight: 700;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-content strong {
+            display: block;
+            font-weight: 600;
+            color: #0f2557;
+            margin-bottom: 4px;
+        }
+
+        .info-content span {
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+
+        .commitment-notice {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 20px 32px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .pricing-header h1 {
+                font-size: 2rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-4px);
+            }
+
+            .price {
+                font-size: 2.5rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .footer-cta {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-cta h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #0f2557;
+            margin-bottom: 12px;
+        }
+
+        .footer-cta p {
+            color: #4a5568;
+            margin-bottom: 24px;
+            font-size: 1.05rem;
+        }
+
+        .footer-cta-button {
+            display: inline-block;
+            padding: 18px 48px;
+            background: #ef4444;
+            color: white;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-cta-button:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="pricing-container">
+        <div class="pricing-header">
+            <h1>Premium Ironman Coaching</h1>
+            <p class="subtitle">Elite 1-on-1 Coaching from Former Thai National Record Holder</p>
+            <p class="tagline">Bangkok-based • English & Thai • Personalized Training for Serious Athletes</p>
+        </div>
+
+        <div class="commitment-notice">
+            All programs require a 3-month minimum commitment for optimal results
+        </div>
+
+        <div class="pricing-grid">
+            <!-- Foundation Tier -->
+            <div class="pricing-card">
+                <div class="tier-name">Foundation Coaching</div>
+                <div class="price-container">
+                    <div class="price">
+                        <span class="price-currency">฿</span>6,500<span class="price-period">/month</span>
+                    </div>
+                </div>
+                <div class="best-for">
+                    <div class="best-for-label">Best For</div>
+                    <div class="best-for-text">Athletes wanting structured personalized coaching with monthly check-ins</div>
+                </div>
+                <ul class="features">
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Personalized TrainingPeaks training plan</span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Weekly plan adjustments based on performance</span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Unlimited messaging support</span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Monthly video analysis (one discipline)</span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Email/WhatsApp coaching communication</span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>3-month minimum commitment</span>
+                    </li>
+                </ul>
+                <button class="cta-button" onclick="window.location.href='#apply'">Apply Now</button>
+            </div>
+
+            <!-- Premium Tier (Featured) -->
+            <div class="pricing-card featured">
+                <div class="popular-badge">⭐ MOST POPULAR</div>
+                <div class="tier-name">Premium Coaching</div>
+                <div class="price-container">
+                    <div class="price">
+                        <span class="price-currency">฿</span>10,000<span class="price-period">/month</span>
+                    </div>
+                </div>
+                <div class="best-for">
+                    <div class="best-for-label">Best For</div>
+                    <div class="best-for-text">Serious athletes wanting regular direct coaching and comprehensive support</div>
+                </div>
+                <ul class="features">
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span><strong>Everything in Foundation PLUS:</strong></span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>2x monthly video coaching calls (30-45 min)</span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Race strategy and planning sessions</span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Nutrition guidance and fueling strategy</span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Equipment and setup optimization</span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Priority 24-hour response time</span>
+                    </li>
+                </ul>
+                <button class="cta-button" onclick="window.location.href='#apply'">Apply Now</button>
+            </div>
+
+            <!-- Championship Tier -->
+            <div class="pricing-card">
+                <div class="tier-name">Championship Coaching</div>
+                <div class="price-container">
+                    <div class="price">
+                        <span class="price-currency">฿</span>15,000<span class="price-period">/month</span>
+                    </div>
+                </div>
+                <div class="best-for">
+                    <div class="best-for-label">Best For</div>
+                    <div class="best-for-text">Elite athletes or those with ambitious time goals wanting maximum support</div>
+                </div>
+                <ul class="features">
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span><strong>Everything in Premium PLUS:</strong></span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Weekly video coaching calls (30-45 min)</span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Unlimited video analysis (all disciplines)</span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Race day support for Thailand-based races</span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Quarterly in-person group training sessions (Bangkok)</span>
+                    </li>
+                    <li>
+                        <span class="feature-checkmark">✓</span>
+                        <span>Personalized strength & conditioning program</span>
+                    </li>
+                </ul>
+                <button class="cta-button" onclick="window.location.href='#apply'">Apply Now</button>
+            </div>
+        </div>
+
+        <div class="additional-info">
+            <h3>What's Included in All Programs</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-icon">🌏</div>
+                    <div class="info-content">
+                        <strong>Bilingual Coaching</strong>
+                        <span>Available in English or Thai</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">🏙️</div>
+                    <div class="info-content">
+                        <strong>Bangkok-Specific Training</strong>
+                        <span>Adaptations for climate and terrain</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">🎯</div>
+                    <div class="info-content">
+                        <strong>Proven Methodology</strong>
+                        <span>Tri Nirvana coaching system</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">💳</div>
+                    <div class="info-content">
+                        <strong>Flexible Payment</strong>
+                        <span>Bank transfer or PromptPay</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-cta" id="apply">
+            <h2>Ready to Elevate Your Training?</h2>
+            <p>Limited spaces available for personalized 1-on-1 coaching targeting 2026 Ironman races</p>
+            <a href="mailto:coach@samburnstri.com" class="footer-cta-button">Contact Sam to Apply</a>
+        </div>
+    </div>
+</body>
+</html>
