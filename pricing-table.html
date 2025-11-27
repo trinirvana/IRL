@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แผนการฝึก - Tri Nirvana Coaching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #d84315;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .subheading {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .founder-note {
+            text-align: center;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 40px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 10px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            border: 3px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(216, 67, 21, 0.2);
+        }
+
+        .pricing-card.popular {
+            border-color: #ff6f00;
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #fff 0%, #fff9f5 100%);
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff6f00 0%, #ff8f00 100%);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+        }
+
+        .tier-name-th {
+            font-size: 1.8rem;
+            color: #d84315;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .tier-name-en {
+            font-size: 1rem;
+            color: #999;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .price {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #ffe0b2;
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            color: #ff6f00;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .price-period {
+            font-size: 1.1rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #ff6f00;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .feature-th {
+            display: block;
+            font-size: 1rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .feature-en {
+            display: block;
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .commitment {
+            text-align: center;
+            padding: 15px;
+            background: #fff3e0;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .commitment-th {
+            font-size: 0.95rem;
+            color: #d84315;
+            font-weight: 600;
+        }
+
+        .commitment-en {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #d84315 0%, #ff6f00 100%);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, #bf360c 0%, #f57c00 100%);
+            box-shadow: 0 5px 20px rgba(216, 67, 21, 0.4);
+        }
+
+        .comparison-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .comparison-title h2 {
+            font-size: 2rem;
+            color: #d84315;
+            margin-bottom: 5px;
+        }
+
+        .comparison-title .subtitle {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow-x: auto;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #d84315 0%, #ff6f00 100%);
+            color: white;
+            padding: 20px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table th:first-child {
+            border-top-left-radius: 10px;
+        }
+
+        .comparison-table th:last-child {
+            border-top-right-radius: 10px;
+        }
+
+        .comparison-table td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .comparison-table tr:hover {
+            background: #fff9f5;
+        }
+
+        .feature-name-th {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .feature-name-en {
+            display: block;
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+
+        .check-mark {
+            color: #ff6f00;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .dash-mark {
+            color: #ddd;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .popular-col {
+            background: #fff9f5;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+
+            .pricing-card.popular:hover {
+                transform: translateY(-10px);
+            }
+
+            .comparison-section {
+                padding: 20px;
+                overflow-x: auto;
+            }
+
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 12px 8px;
+            }
+
+            .tier-name-th {
+                font-size: 1.5rem;
+            }
+
+            .price-amount {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .comparison-table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>แผนการฝึกไตรกีฬา</h1>
+            <p class="subheading">Triathlon Training Plans</p>
+        </header>
+
+        <div class="founder-note">
+            <strong>ฝึกกับอดีตนักกีฬาทีมชาติไทย แซม เบิร์นส์</strong><br>
+            <em>Training with Former Thai National Record Holder Sam Burns</em>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- Tier 1: TikTok Elite Group -->
+            <div class="pricing-card">
+                <h3 class="tier-name-th">ทิกท็อก อีลีท กรุ๊ป</h3>
+                <p class="tier-name-en">TikTok Elite Group</p>
+
+                <div class="price">
+                    <div class="price-amount">฿999</div>
+                    <div class="price-period">ต่อเดือน / per month</div>
+                </div>
+
+                <ul class="features">
+                    <li>
+                        <span class="feature-th">โปรแกรมฝึกแบบกลุ่มผ่าน TrainingPeaks</span>
+                        <span class="feature-en">Group training plan via TrainingPeaks</span>
+                    </li>
+                    <li>
+                        <span class="feature-th">ไลฟ์สดโค้ชชิ่งทุกสัปดาห์ทาง TikTok (100+ คน)</span>
+                        <span class="feature-en">Weekly TikTok Live coaching sessions (100+ participants)</span>
+                    </li>
+                    <li>
+                        <span class="feature-th">กลุ่มชุมชนบน Facebook สำหรับแลกเปลี่ยน</span>
+                        <span class="feature-en">Community support via Facebook Group</span>
+                    </li>
+                    <li>
+                        <span class="feature-th">เข้าถึงห้องสมุดการฝึก</span>
+                        <span class="feature-en">Access to training library</span>
+                    </li>
+                    <li>
+                        <span class="feature-th">เหมาะสำหรับผู้เริ่มต้น</span>
+                        <span class="feature-en">Perfect for beginners</span>
+                    </li>
+                </ul>
+
+                <div class="commitment">
+                    <div class="commitment-th">ไม่ผูกมัด • ยกเลิกได้ทุกเมื่อ</div>
+                    <div class="commitment-en">Month-to-month • Cancel anytime</div>
+                </div>
+
+                <button class="cta-button">เริ่มต้นเลย / Start Now</button>
+            </div>
+
+            <!-- Tier 2: Basic Personalized (MOST POPULAR) -->
+            <div class="pricing-card popular">
+                <div class="popular-badge">⭐ ยอดนิยม / Most Popular</div>
+
+                <h3 class="tier-name-th">เบสิค เพอร์สันนัลไลซ์</h3>
+                <p class="tier-name-en">Basic Personalized</p>
+
+                <div class="price">
+                    <div class="price-amount">฿3,500</div>
+                    <div class="price-period">ต่อเดือน / per month</div>
+                </div>
+
+                <ul class="features">
+                    <li>
+                        <span class="feature-th">ทุกอย่างในแพ็กเกจ TikTok Elite Group</span>
+                        <span class="feature-en">Everything in TikTok Elite Group</span>
+                    </li>
+                    <li>
+                        <span class="feature-th">ปรับแผนการฝึกเฉพาะบุคคล</span>
+                        <span class="feature-en">Personalized training adjustments</span>
+                    </li>
+                    <li>
+                        <span class="feature-th">เช็คอินกับโค้ชทุกเดือน</span>
+                        <span class="feature-en">Monthly check-ins with coach</span>
+                    </li>
+                    <li>
+                        <span class="feature-th">ส่งข้อความปรึกษาได้</span>
+                        <span class="feature-en">Messaging support</span>
+                    </li>
+                    <li>
+                        <span class="feature-th">เหมาะสำหรับนักกีฬาที่ต้องการความเป็นส่วนตัว</span>
+                        <span class="feature-en">Better for athletes wanting personalization</span>
+                    </li>
+                </ul>
+
+                <div class="commitment">
+                    <div class="commitment-th">ไม่ผูกมัด • ยกเลิกได้ทุกเมื่อ</div>
+                    <div class="commitment-en">Month-to-month • Cancel anytime</div>
+                </div>
+
+                <button class="cta-button">เริ่มต้นเลย / Start Now</button>
+            </div>
+
+            <!-- Tier 3: Intermediate -->
+            <div class="pricing-card">
+                <h3 class="tier-name-th">อินเตอร์มีเดียท</h3>
+                <p class="tier-name-en">Intermediate</p>
+
+                <div class="price">
+                    <div class="price-amount">฿5,000</div>
+                    <div class="price-period">ต่อเดือน / per month</div>
+                </div>
+
+                <ul class="features">
+                    <li>
+                        <span class="feature-th">ทุกอย่างในแพ็กเกจ Basic Personalized</span>
+                        <span class="feature-en">Everything in Basic Personalized</span>
+                    </li>
+                    <li>
+                        <span class="feature-th">ปรับแผนทุก 2 สัปดาห์</span>
+                        <span class="feature-en">Bi-weekly plan adjustments</span>
+                    </li>
+                    <li>
+                        <span class="feature-th">วิเคราะห์วิดีโอทุกเดือน (1 ชนิดกีฬา)</span>
+                        <span class="feature-en">Monthly video analysis (one discipline)</span>
+                    </li>
+                    <li>
+                        <span class="feature-th">ตอบกลับภายใน 48 ชั่วโมง</span>
+                        <span class="feature-en">Priority response within 48 hours</span>
+                    </li>
+                    <li>
+                        <span class="feature-th">สำหรับนักกีฬาจริงจังที่ต้องการความใส่ใจมากขึ้น</span>
+                        <span class="feature-en">For serious athletes wanting more attention</span>
+                    </li>
+                </ul>
+
+                <div class="commitment">
+                    <div class="commitment-th">ไม่ผูกมัด • ยกเลิกได้ทุกเมื่อ</div>
+                    <div class="commitment-en">Month-to-month • Cancel anytime</div>
+                </div>
+
+                <button class="cta-button">เริ่มต้นเลย / Start Now</button>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <section class="comparison-section">
+            <div class="comparison-title">
+                <h2>เปรียบเทียบแผนการฝึก</h2>
+                <p class="subtitle">Compare Training Plans</p>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>
+                            <span class="feature-name-th">ฟีเจอร์</span>
+                            <span class="feature-name-en">Features</span>
+                        </th>
+                        <th>
+                            <span class="feature-name-th">ทิกท็อก อีลีท</span>
+                            <span class="feature-name-en">TikTok Elite</span>
+                        </th>
+                        <th class="popular-col">
+                            <span class="feature-name-th">⭐ เบสิค</span>
+                            <span class="feature-name-en">⭐ Basic</span>
+                        </th>
+                        <th>
+                            <span class="feature-name-th">อินเตอร์มีเดียท</span>
+                            <span class="feature-name-en">Intermediate</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="feature-name-th">โปรแกรมฝึกแบบกลุ่ม</span>
+                            <span class="feature-name-en">Group training plan</span>
+                        </td>
+                        <td class="check-mark">✓</td>
+                        <td class="check-mark popular-col">✓</td>
+                        <td class="check-mark">✓</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="feature-name-th">TikTok Live ทุกสัปดาห์</span>
+                            <span class="feature-name-en">Weekly TikTok Live</span>
+                        </td>
+                        <td class="check-mark">✓</td>
+                        <td class="check-mark popular-col">✓</td>
+                        <td class="check-mark">✓</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="feature-name-th">กลุ่ม Facebook</span>
+                            <span class="feature-name-en">Facebook Group</span>
+                        </td>
+                        <td class="check-mark">✓</td>
+                        <td class="check-mark popular-col">✓</td>
+                        <td class="check-mark">✓</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="feature-name-th">ห้องสมุดการฝึก</span>
+                            <span class="feature-name-en">Training library</span>
+                        </td>
+                        <td class="check-mark">✓</td>
+                        <td class="check-mark popular-col">✓</td>
+                        <td class="check-mark">✓</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="feature-name-th">ปรับแผนเฉพาะบุคคล</span>
+                            <span class="feature-name-en">Personalized adjustments</span>
+                        </td>
+                        <td class="dash-mark">—</td>
+                        <td class="check-mark popular-col">✓</td>
+                        <td class="check-mark">✓</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="feature-name-th">เช็คอินกับโค้ช</span>
+                            <span class="feature-name-en">Coach check-ins</span>
+                        </td>
+                        <td class="dash-mark">—</td>
+                        <td class="check-mark popular-col">✓ รายเดือน<br><small>Monthly</small></td>
+                        <td class="check-mark">✓ รายเดือน<br><small>Monthly</small></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="feature-name-th">ส่งข้อความปรึกษา</span>
+                            <span class="feature-name-en">Messaging support</span>
+                        </td>
+                        <td class="dash-mark">—</td>
+                        <td class="check-mark popular-col">✓</td>
+                        <td class="check-mark">✓</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="feature-name-th">ปรับแผนบ่อยครั้ง</span>
+                            <span class="feature-name-en">Frequent plan updates</span>
+                        </td>
+                        <td class="dash-mark">—</td>
+                        <td class="dash-mark popular-col">—</td>
+                        <td class="check-mark">✓ ทุก 2 สัปดาห์<br><small>Bi-weekly</small></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="feature-name-th">วิเคราะห์วิดีโอ</span>
+                            <span class="feature-name-en">Video analysis</span>
+                        </td>
+                        <td class="dash-mark">—</td>
+                        <td class="dash-mark popular-col">—</td>
+                        <td class="check-mark">✓ รายเดือน<br><small>Monthly</small></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="feature-name-th">ตอบกลับแบบเร่งด่วน</span>
+                            <span class="feature-name-en">Priority response</span>
+                        </td>
+                        <td class="dash-mark">—</td>
+                        <td class="dash-mark popular-col">—</td>
+                        <td class="check-mark">✓ 48 ชม.<br><small>48 hrs</small></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="footer-note">
+            <strong>Tri Nirvana Coaching</strong> - กลุ่มฝึกไตรกีฬาในกรุงเทพฯ โดยอดีตนักกีฬาทีมชาติไทย<br>
+            <em>Community-focused triathlon training in Bangkok by Former Thai National Record Holder</em>
+        </div>
+    </div>
+</body>
+</html>
