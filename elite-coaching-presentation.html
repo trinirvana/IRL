@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite 1-on-1 In-Person Coaching | Sam Burns</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2f4f 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #0f1f3a 0%, #1a2f4f 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(212, 175, 55, 0.1) 100%);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #0a1628;
+            padding: 8px 24px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #b8c5d6;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        .credentials {
+            font-size: 1.1rem;
+            color: #d4af37;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            padding: 60px 20px;
+        }
+
+        /* Pricing Hero Section */
+        .pricing-hero {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #0f1f3a 0%, #1a2f4f 100%);
+            border-radius: 20px;
+            margin-bottom: 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+        }
+
+        .pricing-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .pricing-label {
+            color: #d4af37;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .price-currency {
+            font-size: 2.5rem;
+            vertical-align: super;
+        }
+
+        .price-period {
+            font-size: 1.5rem;
+            color: #b8c5d6;
+            font-weight: 400;
+        }
+
+        .price-tiers {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .price-tier {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 25px 35px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tier-label {
+            color: #b8c5d6;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .tier-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d4af37;
+        }
+
+        .tier-details {
+            color: #b8c5d6;
+            font-size: 0.95rem;
+            margin-top: 8px;
+        }
+
+        .commitment-note {
+            color: #b8c5d6;
+            font-size: 1rem;
+            margin-top: 25px;
+            font-style: italic;
+        }
+
+        /* Features Grid */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #0a1628;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 2px solid #e8e8e8;
+            border-radius: 15px;
+            padding: 40px 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .feature-title {
+            font-size: 1.4rem;
+            color: #0a1628;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 8px 0 8px 30px;
+            color: #555;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Who This Is For */
+        .who-for-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+        }
+
+        .who-for-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .who-for-item {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #d4af37;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .who-for-item h3 {
+            color: #0a1628;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .who-for-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Availability Section */
+        .availability-section {
+            background: linear-gradient(135deg, #0f1f3a 0%, #1a2f4f 100%);
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: white;
+        }
+
+        .availability-section h2 {
+            color: #d4af37;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .availability-details {
+            font-size: 1.2rem;
+            color: #b8c5d6;
+            margin-bottom: 15px;
+        }
+
+        .availability-highlight {
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid #d4af37;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+            display: inline-block;
+        }
+
+        .availability-highlight strong {
+            color: #d4af37;
+            font-size: 1.3rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.4);
+        }
+
+        .cta-section h2 {
+            color: #0a1628;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            color: #1a2f4f;
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #0a1628;
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(10, 22, 40, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(10, 22, 40, 0.4);
+            background: #1a2f4f;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #0a1628;
+            color: #b8c5d6;
+        }
+
+        .footer p {
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .price {
+                font-size: 3.5rem;
+            }
+
+            .price-tiers {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .who-for-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Value Proposition Banner */
+        .value-banner {
+            background: linear-gradient(90deg, #0a1628 0%, #1a2f4f 50%, #0a1628 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 60px;
+            border-radius: 15px;
+            border: 2px solid #d4af37;
+        }
+
+        .value-banner h3 {
+            color: #d4af37;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .value-banner p {
+            font-size: 1.1rem;
+            color: #b8c5d6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="badge">Ultra-Exclusive Access</div>
+            <h1>Elite 1-on-1 In-Person Coaching</h1>
+            <p class="subtitle">Personalized Training with Former Thai National Record Holder</p>
+            <p class="credentials">Sam Burns | Bangkok-Based In-Person Coaching</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+
+            <!-- Pricing Hero -->
+            <div class="pricing-hero">
+                <div class="pricing-content">
+                    <div class="pricing-label">Investment</div>
+                    <div class="price-tiers">
+                        <div class="price-tier">
+                            <div class="tier-label">Standard Rate</div>
+                            <div class="tier-price">฿40,000<span style="font-size: 1.2rem; font-weight: 400;">/month</span></div>
+                            <div class="tier-details">Monthly commitment</div>
+                        </div>
+                        <div class="price-tier" style="border-color: #d4af37; border-width: 3px;">
+                            <div class="tier-label">Loyalty Rate</div>
+                            <div class="tier-price">฿35,000<span style="font-size: 1.2rem; font-weight: 400;">/month</span></div>
+                            <div class="tier-details">6+ month commitment</div>
+                        </div>
+                    </div>
+                    <p class="commitment-note">Minimum 6-month commitment required for meaningful adaptation and results</p>
+                </div>
+            </div>
+
+            <!-- Value Proposition -->
+            <div class="value-banner">
+                <h3>This Isn't Coaching. This Is Guaranteed Transformation.</h3>
+                <p>Direct access to a Former Thai National Record Holder. In-person technical refinement. Complete lifestyle integration. Maximum possible support for elite performance.</p>
+            </div>
+
+            <!-- Features Section -->
+            <h2 class="section-title">What's Included</h2>
+
+            <div class="features-grid">
+                <!-- Feature 1: In-Person Training -->
+                <div class="feature-card">
+                    <div class="feature-icon">🏊</div>
+                    <h3 class="feature-title">3x Weekly In-Person Sessions</h3>
+                    <ul class="feature-list">
+                        <li>Swim technique & video analysis at pool</li>
+                        <li>Bike sessions (trainer or outdoor rides)</li>
+                        <li>Run technique and pacing work</li>
+                        <li>60-90 minutes per session</li>
+                        <li>Flexible scheduling around your work</li>
+                        <li>Bangkok locations: Lumpini, Benchasiri, or your preference</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 2: Remote Coaching -->
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Comprehensive Remote Support</h3>
+                    <ul class="feature-list">
+                        <li>Personalized daily TrainingPeaks programming</li>
+                        <li>Unlimited messaging (WhatsApp/Line)</li>
+                        <li>Daily training adjustments based on feedback</li>
+                        <li>Weekly video coaching calls</li>
+                        <li>Continuous monitoring & optimization</li>
+                        <li>24-48 hour response time guarantee</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 3: Race Preparation -->
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3 class="feature-title">Complete Race Preparation</h3>
+                    <ul class="feature-list">
+                        <li>Comprehensive race strategy development</li>
+                        <li>Nutrition & hydration planning</li>
+                        <li>Equipment optimization & bike fitting guidance</li>
+                        <li>Mental preparation & visualization work</li>
+                        <li>Race day support (Thailand-based races)</li>
+                        <li>Post-race analysis & debrief</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 4: Lifestyle Integration -->
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Lifestyle Integration</h3>
+                    <ul class="feature-list">
+                        <li>Work schedule accommodation</li>
+                        <li>Travel planning around training</li>
+                        <li>Injury prevention & management</li>
+                        <li>Strength & conditioning program</li>
+                        <li>Recovery & sleep optimization</li>
+                        <li>Stress management strategies</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Who This Is For -->
+            <div class="who-for-section">
+                <h2 class="section-title" style="margin-bottom: 30px;">Who This Is For</h2>
+                <div class="who-for-grid">
+                    <div class="who-for-item">
+                        <h3>Elite Athletes</h3>
+                        <p>Targeting sub-9:30 times or podium finishes who need every technical advantage</p>
+                    </div>
+                    <div class="who-for-item">
+                        <h3>Time-Conscious Executives</h3>
+                        <p>High-net-worth individuals who value efficiency and want maximum ROI on their training</p>
+                    </div>
+                    <div class="who-for-item">
+                        <h3>Injury Recovery</h3>
+                        <p>Athletes recovering from injury who need hands-on guidance and careful progression</p>
+                    </div>
+                    <div class="who-for-item">
+                        <h3>International Athletes</h3>
+                        <p>Preparing for specific goal races and want intensive training blocks in Bangkok</p>
+                    </div>
+                    <div class="who-for-item">
+                        <h3>Maximum Support Seekers</h3>
+                        <p>Anyone wanting the absolute highest level of coaching support available</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Availability -->
+            <div class="availability-section">
+                <h2>Limited Availability</h2>
+                <p class="availability-details">To maintain the exceptional quality and personalized attention this program demands, I accept only 1-3 Elite clients at any time.</p>
+                <div class="availability-highlight">
+                    <p><strong>Currently Available: 1 Space for January 2026 Start</strong></p>
+                    <p style="margin-top: 10px; font-size: 1rem;">Application and consultation required</p>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-section">
+                <h2>Ready to Transform Your Performance?</h2>
+                <p>Schedule a consultation to discuss your goals and determine if Elite 1-on-1 In-Person Coaching is right for you.</p>
+                <a href="mailto:sam@samburns.coach?subject=Elite%20In-Person%20Coaching%20Application" class="cta-button">Apply for Consultation</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="container">
+            <p>&copy; 2025 Sam Burns Coaching | Former Thai National Record Holder | Bangkok, Thailand</p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">Elite 1-on-1 In-Person Coaching | Limited to 1-3 clients maximum</p>
+        </div>
+    </div>
+
+</body>
+</html>
