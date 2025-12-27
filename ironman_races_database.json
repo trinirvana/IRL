@@ -1,0 +1,1756 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "lastUpdated": "2025-12-27",
+    "description": "Comprehensive Ironman race database for 2025-2026",
+    "sources": [
+      "https://www.tri247.com/triathlon-news/elite/ironman-pro-series-schedule-2025",
+      "https://www.tri247.com/triathlon-news/elite/ironman-pro-series-schedule-2026-announced",
+      "https://endurance.biz/2025/industry-news/ironman-releases-full-2026-event-schedule-for-the-usa-and-canada/",
+      "https://en.triatlonnoticias.com/noticias/actualidad/calendario-ironman-usa-canada-2026-fechas/",
+      "https://en.triatlonnoticias.com/calendario/calendario-ironman-europa-larga-distancia-2026/"
+    ]
+  },
+  "races": [
+    {
+      "id": "im-2025-001",
+      "name": "IRONMAN South Africa",
+      "location": "Port Elizabeth",
+      "country": "South Africa",
+      "continent": "Africa",
+      "date": "2025-03-30",
+      "year": 2025,
+      "distance": "Full Distance (140.6)",
+      "championship": "African Championship",
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 800,
+          "high": 1500
+        }
+      }
+    },
+    {
+      "id": "im-2025-002",
+      "name": "IRONMAN North America Championship",
+      "location": "The Woodlands, Texas",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2025-04-26",
+      "year": 2025,
+      "distance": "Full Distance (140.6)",
+      "championship": "North America Championship",
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Hot",
+      "estimatedCost": {
+        "USD": {
+          "low": 700,
+          "high": 1200
+        }
+      }
+    },
+    {
+      "id": "im-2025-003",
+      "name": "VinFast IRONMAN World Championship - Men",
+      "location": "Nice",
+      "country": "France",
+      "continent": "Europe",
+      "date": "2025-09-14",
+      "year": 2025,
+      "distance": "Full Distance (140.6)",
+      "championship": "World Championship - Men",
+      "status": "Scheduled",
+      "difficulty": "Very High",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 1200,
+          "high": 2500
+        }
+      }
+    },
+    {
+      "id": "im-2025-004",
+      "name": "IRONMAN Malaysia",
+      "location": "Kuah, Langkawi",
+      "country": "Malaysia",
+      "continent": "Asia",
+      "date": "2025-11-01",
+      "year": 2025,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Completed",
+      "difficulty": "Very High",
+      "climate": "Hot & Humid",
+      "estimatedCost": {
+        "USD": {
+          "low": 600,
+          "high": 1000
+        }
+      }
+    },
+    {
+      "id": "im-2025-005",
+      "name": "IRONMAN Latin America Championship",
+      "location": "Cozumel",
+      "country": "Mexico",
+      "continent": "North America",
+      "date": "2025-11-23",
+      "year": 2025,
+      "distance": "Full Distance (140.6)",
+      "championship": "Latin America Championship",
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Hot & Humid",
+      "estimatedCost": {
+        "USD": {
+          "low": 600,
+          "high": 1000
+        }
+      }
+    },
+    {
+      "id": "im-2025-006",
+      "name": "IRONMAN Western Australia",
+      "location": "Busselton",
+      "country": "Australia",
+      "continent": "Oceania",
+      "date": "2025-12-07",
+      "year": 2025,
+      "distance": "Full Distance (140.6)",
+      "championship": "Asia-Pacific Championship",
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 800,
+          "high": 1500
+        }
+      }
+    },
+    {
+      "id": "im-2026-001",
+      "name": "ANZCO Foods IRONMAN New Zealand",
+      "location": "Taupo",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "date": "2026-03-07",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 800,
+          "high": 1500
+        }
+      }
+    },
+    {
+      "id": "im-2026-002",
+      "name": "Memorial Hermann IRONMAN Texas",
+      "location": "The Woodlands, Texas",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-04-18",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Hot",
+      "estimatedCost": {
+        "USD": {
+          "low": 700,
+          "high": 1200
+        }
+      }
+    },
+    {
+      "id": "im-2026-003",
+      "name": "IRONMAN South Africa",
+      "location": "Port Elizabeth",
+      "country": "South Africa",
+      "continent": "Africa",
+      "date": "2026-04-19",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": "African Championship",
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 800,
+          "high": 1500
+        }
+      }
+    },
+    {
+      "id": "im-2026-004",
+      "name": "IRONMAN Vietnam",
+      "location": "Da Nang",
+      "country": "Vietnam",
+      "continent": "Asia",
+      "date": "2026-05-10",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Very High",
+      "climate": "Hot & Humid",
+      "estimatedCost": {
+        "USD": {
+          "low": 500,
+          "high": 900
+        }
+      }
+    },
+    {
+      "id": "im-2026-005",
+      "name": "IRONMAN Jacksonville",
+      "location": "Jacksonville, Florida",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-05-16",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Hot & Humid",
+      "estimatedCost": {
+        "USD": {
+          "low": 700,
+          "high": 1200
+        }
+      }
+    },
+    {
+      "id": "im-2026-006",
+      "name": "IRONMAN Lanzarote",
+      "location": "Lanzarote",
+      "country": "Spain",
+      "continent": "Europe",
+      "date": "2026-05-23",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Very High",
+      "climate": "Hot & Windy",
+      "estimatedCost": {
+        "USD": {
+          "low": 900,
+          "high": 1600
+        }
+      }
+    },
+    {
+      "id": "im-2026-007",
+      "name": "IRONMAN Hamburg",
+      "location": "Hamburg",
+      "country": "Germany",
+      "continent": "Europe",
+      "date": "2026-06-07",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": "European Championship",
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 1000,
+          "high": 1800
+        }
+      }
+    },
+    {
+      "id": "im-2026-008",
+      "name": "IRONMAN Kärnten-Klagenfurt",
+      "location": "Klagenfurt",
+      "country": "Austria",
+      "continent": "Europe",
+      "date": "2026-06-14",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 900,
+          "high": 1600
+        }
+      }
+    },
+    {
+      "id": "im-2026-009",
+      "name": "IRONMAN Tours Métropole - Loire Valley",
+      "location": "Tours",
+      "country": "France",
+      "continent": "Europe",
+      "date": "2026-06-14",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 900,
+          "high": 1600
+        }
+      }
+    },
+    {
+      "id": "im-2026-010",
+      "name": "IRONMAN Cairns",
+      "location": "Cairns",
+      "country": "Australia",
+      "continent": "Oceania",
+      "date": "2026-06-14",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Very High",
+      "climate": "Hot & Humid",
+      "estimatedCost": {
+        "USD": {
+          "low": 800,
+          "high": 1500
+        }
+      }
+    },
+    {
+      "id": "im-2026-011",
+      "name": "IRONMAN France",
+      "location": "Nice",
+      "country": "France",
+      "continent": "Europe",
+      "date": "2026-06-28",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Very High",
+      "climate": "Hot",
+      "estimatedCost": {
+        "USD": {
+          "low": 1000,
+          "high": 1800
+        }
+      }
+    },
+    {
+      "id": "im-2026-012",
+      "name": "IRONMAN Frankfurt",
+      "location": "Frankfurt",
+      "country": "Germany",
+      "continent": "Europe",
+      "date": "2026-06-28",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 1000,
+          "high": 1800
+        }
+      }
+    },
+    {
+      "id": "im-2026-013",
+      "name": "IRONMAN Switzerland Thun",
+      "location": "Thun",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "date": "2026-07-05",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 1200,
+          "high": 2000
+        }
+      }
+    },
+    {
+      "id": "im-2026-014",
+      "name": "IRONMAN Vitoria-Gasteiz",
+      "location": "Vitoria-Gasteiz",
+      "country": "Spain",
+      "continent": "Europe",
+      "date": "2026-07-12",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 800,
+          "high": 1400
+        }
+      }
+    },
+    {
+      "id": "im-2026-015",
+      "name": "Athletic Brewing IRONMAN Lake Placid",
+      "location": "Lake Placid, New York",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-07-19",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 700,
+          "high": 1200
+        }
+      }
+    },
+    {
+      "id": "im-2026-016",
+      "name": "IRONMAN Canada - Ottawa",
+      "location": "Ottawa, Ontario",
+      "country": "Canada",
+      "continent": "North America",
+      "date": "2026-08-02",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 650,
+          "high": 1100
+        }
+      }
+    },
+    {
+      "id": "im-2026-017",
+      "name": "IRONMAN Kalmar",
+      "location": "Kalmar",
+      "country": "Sweden",
+      "continent": "Europe",
+      "date": "2026-08-15",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Cool",
+      "estimatedCost": {
+        "USD": {
+          "low": 900,
+          "high": 1600
+        }
+      }
+    },
+    {
+      "id": "im-2026-018",
+      "name": "Qatar Airways IRONMAN Copenhagen",
+      "location": "Copenhagen",
+      "country": "Denmark",
+      "continent": "Europe",
+      "date": "2026-08-16",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Sold Out",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 1000,
+          "high": 1800
+        }
+      }
+    },
+    {
+      "id": "im-2026-019",
+      "name": "IRONMAN Tallinn",
+      "location": "Tallinn",
+      "country": "Estonia",
+      "continent": "Europe",
+      "date": "2026-08-22",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 700,
+          "high": 1300
+        }
+      }
+    },
+    {
+      "id": "im-2026-020",
+      "name": "IRONMAN Vichy",
+      "location": "Vichy",
+      "country": "France",
+      "continent": "Europe",
+      "date": "2026-08-23",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 900,
+          "high": 1600
+        }
+      }
+    },
+    {
+      "id": "im-2026-021",
+      "name": "IRONMAN Wisconsin",
+      "location": "Madison, Wisconsin",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-09-13",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 700,
+          "high": 1200
+        }
+      }
+    },
+    {
+      "id": "im-2026-022",
+      "name": "IRONMAN Wales",
+      "location": "Tenby",
+      "country": "United Kingdom",
+      "continent": "Europe",
+      "date": "2026-09-13",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Very High",
+      "climate": "Cool & Windy",
+      "estimatedCost": {
+        "USD": {
+          "low": 900,
+          "high": 1600
+        }
+      }
+    },
+    {
+      "id": "im-2026-023",
+      "name": "IRONMAN Maryland",
+      "location": "Cambridge, Maryland",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-09-19",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 700,
+          "high": 1200
+        }
+      }
+    },
+    {
+      "id": "im-2026-024",
+      "name": "IRONMAN Italy Emilia-Romagna",
+      "location": "Cervia",
+      "country": "Italy",
+      "continent": "Europe",
+      "date": "2026-09-19",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 900,
+          "high": 1600
+        }
+      }
+    },
+    {
+      "id": "im-2026-025",
+      "name": "IRONMAN Chattanooga",
+      "location": "Chattanooga, Tennessee",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-09-27",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 700,
+          "high": 1200
+        }
+      }
+    },
+    {
+      "id": "im-2026-026",
+      "name": "IRONMAN Calella-Barcelona",
+      "location": "Calella",
+      "country": "Spain",
+      "continent": "Europe",
+      "date": "2026-10-04",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 800,
+          "high": 1400
+        }
+      }
+    },
+    {
+      "id": "im-2026-027",
+      "name": "IRONMAN Malaysia",
+      "location": "Kuah, Langkawi",
+      "country": "Malaysia",
+      "continent": "Asia",
+      "date": "2026-10-04",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Very High",
+      "climate": "Hot & Humid",
+      "estimatedCost": {
+        "USD": {
+          "low": 600,
+          "high": 1000
+        }
+      }
+    },
+    {
+      "id": "im-2026-028",
+      "name": "IRONMAN Portugal - Cascais",
+      "location": "Cascais",
+      "country": "Portugal",
+      "continent": "Europe",
+      "date": "2026-10-17",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 800,
+          "high": 1400
+        }
+      }
+    },
+    {
+      "id": "im-2026-029",
+      "name": "IRONMAN Australia",
+      "location": "Port Macquarie",
+      "country": "Australia",
+      "continent": "Oceania",
+      "date": "2026-10-18",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 800,
+          "high": 1500
+        }
+      }
+    },
+    {
+      "id": "im-2026-030",
+      "name": "IRONMAN California",
+      "location": "Sacramento, California",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-10-18",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 700,
+          "high": 1200
+        }
+      }
+    },
+    {
+      "id": "im-2026-031",
+      "name": "Visit Panama City Beach IRONMAN Florida",
+      "location": "Panama City Beach, Florida",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-10-31",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 700,
+          "high": 1200
+        }
+      }
+    },
+    {
+      "id": "im-2026-032",
+      "name": "IRONMAN Western Australia",
+      "location": "Busselton",
+      "country": "Australia",
+      "continent": "Oceania",
+      "date": "2026-12-06",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": "Asia-Pacific Championship",
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 800,
+          "high": 1500
+        }
+      }
+    },
+    {
+      "id": "im-2026-033",
+      "name": "Experience Oman IRONMAN Oman",
+      "location": "Muscat",
+      "country": "Oman",
+      "continent": "Asia",
+      "date": "2026-12-15",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Hot",
+      "estimatedCost": {
+        "USD": {
+          "low": 700,
+          "high": 1300
+        }
+      }
+    },
+    {
+      "id": "im703-2025-001",
+      "name": "IRONMAN 70.3 Geelong",
+      "location": "Geelong, Victoria",
+      "country": "Australia",
+      "continent": "Oceania",
+      "date": "2025-03-22",
+      "year": 2025,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2025-002",
+      "name": "IRONMAN 70.3 St. George",
+      "location": "St. George, Utah",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2025-05-10",
+      "year": 2025,
+      "distance": "70.3 (Half Distance)",
+      "championship": "North America Championship",
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Hot",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2025-003",
+      "name": "IRONMAN 70.3 Venice-Jesolo",
+      "location": "Venice-Jesolo",
+      "country": "Italy",
+      "continent": "Europe",
+      "date": "2025-05-18",
+      "year": 2025,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2025-004",
+      "name": "IRONMAN 70.3 Aix-en-Provence",
+      "location": "Aix-en-Provence",
+      "country": "France",
+      "continent": "Europe",
+      "date": "2025-05-25",
+      "year": 2025,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2025-005",
+      "name": "IRONMAN 70.3 Swansea",
+      "location": "Swansea",
+      "country": "United Kingdom",
+      "continent": "Europe",
+      "date": "2025-07-13",
+      "year": 2025,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Cool",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2025-006",
+      "name": "IRONMAN 70.3 Florianópolis",
+      "location": "Florianópolis",
+      "country": "Brazil",
+      "continent": "South America",
+      "date": "2025-10-26",
+      "year": 2025,
+      "distance": "70.3 (Half Distance)",
+      "championship": "Latin America Championship",
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2025-007",
+      "name": "IRONMAN 70.3 Langkawi",
+      "location": "Langkawi",
+      "country": "Malaysia",
+      "continent": "Asia",
+      "date": "2025-11-01",
+      "year": 2025,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Completed",
+      "difficulty": "High",
+      "climate": "Hot & Humid",
+      "estimatedCost": {
+        "USD": {
+          "low": 250,
+          "high": 500
+        }
+      }
+    },
+    {
+      "id": "im703-2025-008",
+      "name": "VinFast IRONMAN 70.3 World Championship",
+      "location": "Marbella",
+      "country": "Spain",
+      "continent": "Europe",
+      "date": "2025-11-08",
+      "year": 2025,
+      "distance": "70.3 (Half Distance)",
+      "championship": "World Championship",
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 500,
+          "high": 1200
+        }
+      }
+    },
+    {
+      "id": "im703-2026-001",
+      "name": "IRONMAN 70.3 Taupo",
+      "location": "Taupo",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "date": "2026-03-07",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-002",
+      "name": "IRONMAN 70.3 Dallas-Little Elm",
+      "location": "Little Elm, Texas",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-03-15",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Sold Out",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-003",
+      "name": "IRONMAN 70.3 Geelong",
+      "location": "Geelong, Victoria",
+      "country": "Australia",
+      "continent": "Oceania",
+      "date": "2026-03-22",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-004",
+      "name": "Athletic Brewing IRONMAN 70.3 Oceanside",
+      "location": "Oceanside, California",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-03-28",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Near Capacity",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-005",
+      "name": "IRONMAN 70.3 Curitiba-Paraná",
+      "location": "Curitiba",
+      "country": "Brazil",
+      "continent": "South America",
+      "date": "2026-03-08",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-006",
+      "name": "IRONMAN 70.3 Valencia",
+      "location": "Valencia",
+      "country": "Spain",
+      "continent": "Europe",
+      "date": "2026-04-19",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-007",
+      "name": "IRONMAN 70.3 Western Sydney",
+      "location": "Western Sydney",
+      "country": "Australia",
+      "continent": "Oceania",
+      "date": "2026-05-03",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-008",
+      "name": "IRONMAN 70.3 Alcudia-Mallorca",
+      "location": "Alcudia, Mallorca",
+      "country": "Spain",
+      "continent": "Europe",
+      "date": "2026-05-09",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-009",
+      "name": "IRONMAN 70.3 Chattanooga",
+      "location": "Chattanooga, Tennessee",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-05-17",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-010",
+      "name": "IRONMAN 70.3 Hawai'i",
+      "location": "Hawai'i",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-05-30",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Hot & Humid",
+      "estimatedCost": {
+        "USD": {
+          "low": 400,
+          "high": 800
+        }
+      }
+    },
+    {
+      "id": "im703-2026-011",
+      "name": "IRONMAN 70.3 Barranquilla",
+      "location": "Barranquilla",
+      "country": "Colombia",
+      "continent": "South America",
+      "date": "2026-06-07",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Hot & Humid",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-012",
+      "name": "IRONMAN 70.3 Boulder",
+      "location": "Boulder, Colorado",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-06-13",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-013",
+      "name": "IRONMAN 70.3 Cairns",
+      "location": "Cairns",
+      "country": "Australia",
+      "continent": "Oceania",
+      "date": "2026-06-14",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Hot & Humid",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-014",
+      "name": "IRONMAN 70.3 EagleMan",
+      "location": "Cambridge, Maryland",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-06-14",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-015",
+      "name": "Lake of Bays Brewing Co. IRONMAN 70.3 Muskoka",
+      "location": "Muskoka, Ontario",
+      "country": "Canada",
+      "continent": "North America",
+      "date": "2026-07-05",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-016",
+      "name": "IRONMAN 70.3 Muncie",
+      "location": "Muncie, Indiana",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-07-11",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Hot",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-017",
+      "name": "IRONMAN 70.3 Musselman",
+      "location": "Geneva, New York",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-07-12",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-018",
+      "name": "IRONMAN 70.3 Vitoria-Gasteiz",
+      "location": "Vitoria-Gasteiz",
+      "country": "Spain",
+      "continent": "Europe",
+      "date": "2026-07-12",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-019",
+      "name": "IRONMAN 70.3 Ohio",
+      "location": "Delaware, Ohio",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-07-19",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Hot",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-020",
+      "name": "IRONMAN 70.3 Mont-Tremblant",
+      "location": "Mont-Tremblant, Quebec",
+      "country": "Canada",
+      "continent": "North America",
+      "date": "2026-06-21",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Sold Out",
+      "difficulty": "High",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-021",
+      "name": "IRONMAN 70.3 Louisville",
+      "location": "Louisville, Kentucky",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-08-16",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Hot & Humid",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-022",
+      "name": "IRONMAN 70.3 Vichy",
+      "location": "Vichy",
+      "country": "France",
+      "continent": "Europe",
+      "date": "2026-08-23",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-023",
+      "name": "IRONMAN 70.3 Langkawi",
+      "location": "Langkawi",
+      "country": "Malaysia",
+      "continent": "Asia",
+      "date": "2026-09-06",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Hot & Humid",
+      "estimatedCost": {
+        "USD": {
+          "low": 250,
+          "high": 500
+        }
+      }
+    },
+    {
+      "id": "im703-2026-024",
+      "name": "VinFast IRONMAN 70.3 World Championship",
+      "location": "Nice",
+      "country": "France",
+      "continent": "Europe",
+      "date": "2026-09-13",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": "World Championship",
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 500,
+          "high": 1200
+        }
+      }
+    },
+    {
+      "id": "im703-2026-025",
+      "name": "IRONMAN 70.3 Sunshine Coast",
+      "location": "Sunshine Coast",
+      "country": "Australia",
+      "continent": "Oceania",
+      "date": "2026-09-13",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-026",
+      "name": "IRONMAN 70.3 Washington",
+      "location": "Washington",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-09-20",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-027",
+      "name": "IRONMAN 70.3 North Carolina",
+      "location": "North Carolina",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-10-17",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-028",
+      "name": "IRONMAN 70.3 Port Macquarie",
+      "location": "Port Macquarie",
+      "country": "Australia",
+      "continent": "Oceania",
+      "date": "2026-10-18",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-029",
+      "name": "IRONMAN 70.3 St Kilda",
+      "location": "Melbourne",
+      "country": "Australia",
+      "continent": "Oceania",
+      "date": "2026-11-08",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-030",
+      "name": "IRONMAN 70.3 Busselton",
+      "location": "Busselton, Western Australia",
+      "country": "Australia",
+      "continent": "Oceania",
+      "date": "2026-12-06",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 300,
+          "high": 600
+        }
+      }
+    },
+    {
+      "id": "im703-2026-031",
+      "name": "IRONMAN 70.3 La Quinta",
+      "location": "La Quinta, California",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-12-06",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-032",
+      "name": "IRONMAN 70.3 Omaha",
+      "location": "Omaha, Nebraska",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-06-28",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Hot",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-033",
+      "name": "IRONMAN 70.3 Ruidoso-New Mexico",
+      "location": "Ruidoso, New Mexico",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-07-26",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "High",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-034",
+      "name": "IRONMAN 70.3 Northern California",
+      "location": "Redding, California",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-09-27",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Scheduled",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-035",
+      "name": "IRONMAN 70.3 Oregon",
+      "location": "Oregon",
+      "country": "USA",
+      "continent": "North America",
+      "date": "2026-08-09",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Sold Out",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "im703-2026-036",
+      "name": "IRONMAN 70.3 Elsinore",
+      "location": "Elsinore",
+      "country": "Denmark",
+      "continent": "Europe",
+      "date": "2026-08-02",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "Sold Out",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "tba-2025-001",
+      "name": "IRONMAN 70.3 Pennsylvania Happy Valley",
+      "location": "Pennsylvania",
+      "country": "USA",
+      "continent": "North America",
+      "date": "TBA",
+      "year": 2025,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "TBA",
+      "difficulty": "Medium",
+      "climate": "Moderate",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "tba-2026-001",
+      "name": "IRONMAN 70.3 Boise",
+      "location": "Boise, Idaho",
+      "country": "USA",
+      "continent": "North America",
+      "date": "TBA",
+      "year": 2026,
+      "distance": "70.3 (Half Distance)",
+      "championship": false,
+      "status": "TBA",
+      "difficulty": "Medium",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 350,
+          "high": 700
+        }
+      }
+    },
+    {
+      "id": "tba-2026-002",
+      "name": "IRONMAN Canada - Penticton",
+      "location": "Penticton, British Columbia",
+      "country": "Canada",
+      "continent": "North America",
+      "date": "TBA",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "TBA",
+      "difficulty": "High",
+      "climate": "Warm",
+      "estimatedCost": {
+        "USD": {
+          "low": 650,
+          "high": 1100
+        }
+      }
+    },
+    {
+      "id": "tba-2026-003",
+      "name": "IRONMAN Leeds",
+      "location": "Leeds",
+      "country": "United Kingdom",
+      "continent": "Europe",
+      "date": "TBA",
+      "year": 2026,
+      "distance": "Full Distance (140.6)",
+      "championship": false,
+      "status": "TBA",
+      "difficulty": "Medium",
+      "climate": "Cool",
+      "estimatedCost": {
+        "USD": {
+          "low": 900,
+          "high": 1600
+        }
+      }
+    }
+  ]
+}
