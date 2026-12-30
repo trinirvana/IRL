@@ -1,7 +1,8 @@
-const S=SETTINGS,P=new URLSearchParams(location.search),$=i=>document.getElementById(i),sleep=s=>new Promise(r=>setTimeout(r,s*1000));
+const P=new URLSearchParams(location.search),YT=P.get("chat")==="youtube",S=YT?{...SETTINGS,...YOUTUBE}:SETTINGS,$=i=>document.getElementById(i),sleep=s=>new Promise(r=>setTimeout(r,s*1000));
 const DEMO=P.has("demo"),SHOW=P.get("show")||"all",wantQuiz=SHOW!=="links",wantLinks=SHOW!=="quiz";
 (P.get("pos")||"").split("-").forEach(c=>c&&document.body.classList.add(c));
-const store={get(k,d){try{return JSON.parse(localStorage.getItem("tnq-"+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("tnq-"+k,JSON.stringify(v))}catch{}}};
+const KEY=YT?"tny-":"tnq-";
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch{return d}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}}};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9.:]+/g," ").trim();
 // scores last for one stream: they clear after 6 hours without a quiz
@@ -51,6 +52,15 @@ function onChat(id,name,text,boss){text=text.trim();
   if(c==="top"&&wantQuiz){cool[c]=Date.now();return add("board",board)}
   const l=S.links.find(x=>x.cmd===c);if(l&&wantLinks){cool[c]=Date.now();add("link-"+c,()=>link(l))}}
 
+// YouTube chat arrives through the free Social Stream Ninja extension
+const plain=h=>{const d=new DOMParser().parseFromString(String(h??""),"text/html");return (d.body.textContent||"").trim()};
+function connectYT(){const id=new URLSearchParams(location.hash.slice(1)).get("session")||"";if(!id)return dbg("no session in the link");
+  const w=new WebSocket("wss://io.socialstream.ninja/join/"+encodeURIComponent(id)+"/4");
+  w.onopen=()=>{chatOK=true;back=1;dbg()};
+  w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m&&m.contents)m=m.contents;for(const d of Array.isArray(m)?m:[m]){if(!d||!d.chatname||!d.chatmessage||d.event||(d.type&&!S.sources.includes(d.type)))continue;
+    const name=plain(d.chatname).replace(/^@/,""),text=d.textonly?String(d.chatmessage):plain(d.chatmessage);lastHeard=Date.now();dbg();
+    onChat("y"+(d.userid||name),name,text,!!d.mod||S.bosses.some(b=>norm(b)===norm(name)))}};
+  w.onclose=()=>{chatOK=false;dbg("reconnecting");setTimeout(connectYT,back*1000);back=Math.min(back*2,30)}}
 let ki=0,back=1;
 function connect(){const k=S.chatKeys[ki%S.chatKeys.length],w=new WebSocket("wss://ws-us2.pusher.com/app/"+k+"?protocol=7&client=js&version=8.4.0&flash=false");let ping,seen=Date.now();
   w.onmessage=e=>{seen=Date.now();let m;try{m=JSON.parse(e.data)}catch{return}
@@ -62,10 +72,12 @@ function connect(){const k=S.chatKeys[ki%S.chatKeys.length],w=new WebSocket("wss
   ping=setInterval(()=>{if(Date.now()-seen>75e3)w.close();else if(w.readyState===1)w.send('{"event":"pusher:ping","data":{}}')},3e4);
   w.onclose=()=>{clearInterval(ping);chatOK=false;dbg("reconnecting");setTimeout(connect,back*1000);back=Math.min(back*2,30)}}
 function dbg(x){if(!P.has("debug"))return;$("dbg").style.display="block";$("dbg").textContent="Chat: "+(chatOK?"connected":"not connected")+(lastHeard?" | last message "+new Date(lastHeard).toLocaleTimeString():"")+(x?" | "+x:"")}
+if(S.topAction)document.querySelector("#board .foot :last-child").textContent=S.topAction;
+if(YT)document.body.classList.add("yt");
 dbg();
 if(DEMO){const names=["RunnerJay","mek_bkk","TriDad42","fastfeet","NokIRL","SomchaiRuns","gymrat99"];scores={};
   setInterval(()=>{if(round){const i=Math.random()*names.length|0;const ok=round.opts.findIndex(o=>o.ok);onChat("d"+i,names[i],String((Math.random()<.6?ok:Math.random()*4|0)+1),false)}},900);
   (async()=>{for(;;){if(wantQuiz)await quiz();if(wantLinks)await link();}})();
-}else{connect();
+}else{YT?connectYT():connect();
   if(wantQuiz)setTimeout(()=>{add("quiz",quiz);setInterval(()=>add("quiz",quiz),S.quizEveryMinutes*6e4)},S.quizFirstAfterMinutes*6e4);
   if(wantLinks)setTimeout(()=>{add("link",()=>link());setInterval(()=>add("link",()=>link()),S.linkEveryMinutes*6e4)},S.linkFirstAfterMinutes*6e4)}

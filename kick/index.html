@@ -6,6 +6,9 @@
 html,body{height:100%;overflow:hidden;background:transparent;color:var(--text);font-family:"Barlow C",Kanit,sans-serif;font-weight:700}
 #stage{position:fixed;left:calc(var(--u)*2);bottom:calc(var(--u)*2.4);width:calc(var(--u)*40);font-size:calc(var(--u)*1.7);line-height:1.15}
 @media(orientation:portrait){#stage{width:calc(100vw - var(--u)*4);bottom:22vh}}
+.zwift #stage{left:calc(var(--u)*28.1);bottom:calc(var(--u)*1.25)}
+.yt #link h2{font-size:1.5em;line-height:1.4}.yt #link{right:calc(var(--u)*-9)}.yt #link p{margin:.1em 0 .5em}.yt #link .a{line-height:1.35}
+@media(orientation:portrait){.yt #link{right:0}.zwift #stage{left:calc(var(--u)*2);bottom:22vh}}
 .right #stage{left:auto;right:calc(var(--u)*2)}.top #stage{bottom:auto;top:calc(var(--u)*2.4)}
 .card{position:absolute;left:0;right:0;bottom:0;background:var(--ink);border-radius:.7em;overflow:hidden;opacity:0;transform:translateY(115%);transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s}
 .top .card{bottom:auto;top:0;transform:translateY(-115%)}
@@ -33,4 +36,4 @@ html,body{height:100%;overflow:hidden;background:transparent;color:var(--text);f
 <section class="card" id="quiz"><div class="head"><img src="mark.png" alt=""><span id="kind">Sports quiz</span><span class="t" id="time"></span></div><div class="bar"><i id="bar"></i></div><div class="body"><div class="q" id="q"></div><div class="opts" id="opts"></div><div class="foot"><span id="f1"></span><span id="f2"></span></div></div></section>
 <section class="card" id="board"><div class="head"><img src="mark.png" alt=""><span>Quiz top 5</span></div><div class="body"><div class="lb" id="lb"></div><div class="foot"><span>Next question soon</span><span>Type !top to see this</span></div></div></section>
 <section class="card" id="link"></section></div><div id="dbg"></div>
-<script src="settings.js?v=2"></script><script src="questions.js?v=2"></script><script src="overlay.js?v=2"></script></body></html>
+<script src="settings.js?v=3"></script><script src="questions.js?v=3"></script><script src="overlay.js?v=3"></script></body></html>

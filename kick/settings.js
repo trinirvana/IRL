@@ -29,3 +29,23 @@ const SETTINGS = {
   // Kick changed this key in Oct 2026. If the quiz stops hearing chat, it may have changed again.
   chatKeys: ["34bf7a0ff419a2a775b9"]
 };
+
+// YOUTUBE (Zwift streams). Anything here replaces the setting above when the link has ?chat=youtube
+const YOUTUBE = {
+  sources: ["youtube", "youtubeshorts"],
+  bosses: ["trinirvanatv", "trinirvana", "Tri Nirvana | Live Forever"],  // who can type !quiz and !skip, plus your mods
+  quizSeconds: 50,               // longer, because YouTube viewers see you 10 to 20 seconds late
+  callToAction: "พิมพ์ 1 2 3 หรือ 4 ในแชท",
+  topAction: "พิมพ์ !top เพื่อดูอันดับ",
+  linkEveryMinutes: 3,
+  linkSeconds: 18,
+  links: [
+    { cmd: "line",    title: "อยากซ้อมไตรกีฬาให้ถูกทาง?",  text: "1:1 online coaching with Sam",     action: "LINE: chotibund", qr: "qr-line.svg" },
+    { cmd: "talk",    title: "ทักมาในแชทได้เลย",          text: "Your message gets read out loud",  action: "พิมพ์ทักทายกันหน่อย" },
+    { cmd: "sub",     title: "กดติดตามช่องนี้",            text: "Subscribe for the next live ride", action: "กด Subscribe" },
+    { cmd: "web",     title: "ทำงานประจำก็ซ้อมได้",        text: "Training plans for busy people",   action: "trinirvana.com", qr: "qr-web.svg" },
+    { cmd: "kick",    title: "ดูไลฟ์นอกบ้านได้ที่ Kick",     text: "Live outdoors on Kick",            action: "kick.com/samthailand", qr: "qr-kick.svg", small: true },
+    { cmd: "like",    title: "ชอบไลฟ์นี้ไหม?",             text: "A like helps more riders find us", action: "กดไลก์ให้หน่อย" },
+    { cmd: "ask",     title: "มีคำถามเรื่องซ้อม?",         text: "Ask me about your training",       action: "LINE: chotibund", qr: "qr-line.svg" }
+  ]
+};
