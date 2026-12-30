@@ -6,7 +6,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9.:]+/g," ").trim();
 // scores last for one stream: they clear after 6 hours without a quiz
 let scores=store.get("scores",{}),saved=store.get("at",0);if(Date.now()-saved>216e5)scores={};
-let deck=store.get("deck",[]).filter(i=>i<QUESTIONS.length),count=0,round=null,skip=false,chatOK=DEMO,lastHeard=0;
+let deck=store.get("deckN",0)===QUESTIONS.length?store.get("deck",[]):[];store.set("deckN",QUESTIONS.length);let count=0,round=null,skip=false,chatOK=DEMO,lastHeard=0;
 function nextQuestion(){count++;if(count%5===0)return paceQuestion();if(!deck.length)deck=shuffle(QUESTIONS.map((_,i)=>i));const q=QUESTIONS[deck.pop()];store.set("deck",deck);return q}
 function show(id,on){$(id).classList.toggle("on",on)}
 // one thing on screen at a time
