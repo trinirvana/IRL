@@ -33,8 +33,13 @@ html,body{height:100%;overflow:hidden;background:transparent;color:var(--text);f
 #link .sm{font-size:1em;white-space:nowrap}#link .qr{height:8.6em;width:8.6em;margin:.6em;border-radius:.35em;align-self:center}#link .mk{height:5.6em;margin:.8em;align-self:center}
 #dbg{position:fixed;top:0;left:0;background:#000;color:#fff;font:14px monospace;padding:6px;display:none}
 @media(prefers-reduced-motion:reduce){.card{transition:opacity .2s}}
+.fit{--u:calc(100vw/41.5)}
+.fit #stage{left:50%;right:auto;top:auto;bottom:calc(var(--u)*.7);width:calc(var(--u)*40);margin-left:calc(var(--u)*-20)}
+.fit #link,.fit.yt #link{right:0}
+.fit #link h2{font-size:2.15em}.fit.yt #link h2{font-size:1.65em}.fit #link p{font-size:1.3em}.fit #link .a{font-size:1.45em}.fit #link .sm{font-size:1.15em}
+.sizing{outline:4px dashed #c9b8ff;outline-offset:-4px}
 </style></head><body><div id="stage">
 <section class="card" id="quiz"><div class="head"><img src="mark.png" alt=""><span id="kind">Sports quiz</span><span class="t" id="time"></span></div><div class="bar"><i id="bar"></i></div><div class="body"><div class="q" id="q"></div><div class="opts" id="opts"></div><div class="foot"><span id="f1"></span><span id="f2"></span></div></div></section>
 <section class="card" id="board"><div class="head"><img src="mark.png" alt=""><span>Quiz top 5</span></div><div class="body"><div class="lb" id="lb"></div><div class="foot"><span>Next question soon</span><span>Type !top to see this</span></div></div></section>
 <section class="card" id="link"></section></div><div id="dbg"></div>
-<script src="say.js?v=4"></script><script src="settings.js?v=4"></script><script src="questions.js?v=4"></script><script src="overlay.js?v=4"></script></body></html>
+<script src="say.js?v=5"></script><script src="settings.js?v=5"></script><script src="questions.js?v=5"></script><script src="overlay.js?v=5"></script></body></html>

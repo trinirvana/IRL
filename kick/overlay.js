@@ -1,6 +1,7 @@
 const P=new URLSearchParams(location.search),H=new URLSearchParams(location.hash.slice(1)),CHAT=P.get("chat")||"kick",YT=CHAT!=="kick",S={...SETTINGS,...(CHAT==="youtube"?YOUTUBE:CHAT==="tiktok"?TIKTOK:{}),...(P.has("irl")?YOUTUBE_IRL:{})},$=i=>document.getElementById(i),sleep=s=>new Promise(r=>setTimeout(r,s*1000));
 const DEMO=P.has("demo"),SHOW=P.get("show")||"all",wantQuiz=SHOW!=="links",wantLinks=SHOW!=="quiz";
 (P.get("pos")||"").split("-").forEach(c=>c&&document.body.classList.add(c));
+if(P.has("fit"))document.body.classList.add("fit");
 const KEY=CHAT==="tiktok"?"tnt-":YT?"tny-":"tnq-";
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch{return d}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}}};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -9,7 +10,10 @@ const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").re
 let scores=store.get("scores",{}),saved=store.get("at",0);if(Date.now()-saved>216e5)scores={};
 let deck=store.get("deckN",0)===QUESTIONS.length?store.get("deck",[]):[];store.set("deckN",QUESTIONS.length);let count=0,round=null,skip=false,chatOK=DEMO,lastHeard=0;
 function nextQuestion(){count++;if(count%5===0)return paceQuestion();if(!deck.length)deck=shuffle(QUESTIONS.map((_,i)=>i));const q=QUESTIONS[deck.pop()];store.set("deck",deck);return q}
-function show(id,on){$(id).classList.toggle("on",on)}
+// fit mode: make the card as big as the box allows, whatever its shape
+let cur=null;function fitCard(){if(!P.has("fit")||!cur)return;const u=innerWidth/41.5,st=document.body.style;st.setProperty("--u",u+"px");const room=innerHeight*.97-2;let v=u;for(let i=0;i<3;i++){const h=$(cur).offsetHeight;if(h<=room)break;v*=room/h*.995;st.setProperty("--u",v+"px")}}
+addEventListener("resize",fitCard);
+function show(id,on){if(on){cur=id;fitCard()}$(id).classList.toggle("on",on)}
 // one thing on screen at a time
 const queue=[];let busy=false;
 async function pump(){if(busy)return;busy=true;while(queue.length){const j=queue.shift();try{await j.run()}catch(e){console.error(e)}await sleep(DEMO?.4:2)}busy=false}
@@ -28,7 +32,7 @@ async function quiz(){
   win.forEach((v,i)=>{const s=scores[v.id]||(scores[v.id]={n:v.name,p:0});s.n=v.name;s.p+=100+(i===0?50:i===1?30:i===2?10:0)});
   store.set("scores",scores);store.set("at",Date.now());
   [...$("opts").children].forEach((d,i)=>{const n=all.filter(v=>v.pick===i).length;d.lastChild.textContent=all.length?Math.round(n/all.length*100)+"%":"";d.firstChild.style.transform="scaleX("+(all.length?n/all.length:0)+")"});
-  $("quiz").classList.add("done");$("f1").textContent=win.length?"Fastest: "+win[0].name+" +150":all.length?"Nobody got it!":"Too slow! Be quick next time";$("f2").textContent=fact||"";
+  $("quiz").classList.add("done");$("f1").textContent=win.length?"Fastest: "+win[0].name+" +150":all.length?"Nobody got it!":"Too slow! Be quick next time";$("f2").textContent=fact||"";fitCard();
   await sleep(DEMO?+(P.get("hold")||5):S.answerSeconds);show("quiz",false);await sleep(.5);
   if(count%S.leaderboardEveryQuizzes===0)await board();
 }
@@ -108,7 +112,11 @@ if(S.topAction)document.querySelector("#board .foot :last-child").textContent=S.
 if(YT)document.body.classList.add("yt");if(CHAT==="tiktok")document.body.classList.add("tt");
 dbg();
 if(H.get("key")&&P.has("testvoice"))setTimeout(()=>{voice("Coach Sam","hello, chat voice is working");voice("โค้ชแซม","สวัสดีครับ เสียงใช้ได้แล้ว")},1500);
-if(DEMO){const names=["RunnerJay","mek_bkk","TriDad42","fastfeet","NokIRL","SomchaiRuns","gymrat99"];scores={};
+if(P.has("sizing")){                        // stays on screen while you set the size and place
+  document.body.classList.add("sizing");const q=["How far is the bike leg in a full-distance triathlon?",["180 km","90 km","120 km","200 km"]];
+  $("q").textContent=q[0];$("opts").replaceChildren(...q[1].map((t,i)=>{const d=document.createElement("div");d.className="o";d.append(document.createElement("i"),Object.assign(document.createElement("b"),{textContent:i+1}),Object.assign(document.createElement("span"),{textContent:t}),document.createElement("em"));return d}));
+  $("time").textContent="35";$("f1").textContent=S.callToAction;$("f2").textContent="Sizing mode";show("quiz",true);
+}else if(DEMO){const names=["RunnerJay","mek_bkk","TriDad42","fastfeet","NokIRL","SomchaiRuns","gymrat99"];scores={};
   setInterval(()=>{if(round){const i=Math.random()*names.length|0;const ok=round.opts.findIndex(o=>o.ok);onChat("d"+i,names[i],String((Math.random()<.6?ok:Math.random()*4|0)+1),false)}},900);
   (async()=>{for(;;){if(wantQuiz)await quiz();if(wantLinks)await link();}})();
 }else{H.get("key")?direct():YT?connectYT():connect();
