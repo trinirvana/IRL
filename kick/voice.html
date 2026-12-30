@@ -19,7 +19,9 @@ function voice(th){const v=speechSynthesis.getVoices().filter(x=>x.lang.replace(
 function status(x){const t=voice(true),e=voice(false);$("st").textContent=(x||(on?(open?"Listening to chat":"Connecting..."):"Press Start."))+"\nThai voice: "+(t?t.name:"none found. Open this page in Microsoft Edge")+"\nEnglish voice: "+(e?e.name:"none found")}
 speechSynthesis.onvoiceschanged=()=>status();
 const plain=h=>{const d=new DOMParser().parseFromString(String(h??""),"text/html");return (d.body.textContent||"").trim()};
+const BOTS=/^@?(botrix|nightbot|streamelements|streamlabs|moobot|kickbot|fossabot)$/i;
 function clean(name,text){
+  if(BOTS.test(name.trim()))return null;                             // chat bots
   if(/^!?[1-4][.)!]*$/.test(text)||text[0]==="!")return null;          // quiz answers and commands
   if(BAD.test(text)||BAD.test(name))return null;
   text=text.replace(/https?:\/\/\S+|www\.\S+|\b\S+\.(com|net|org|gg|me|co|ly)\/\S*/gi," ").replace(/:[\w-]+:/g," ").replace(/[\p{Extended_Pictographic}\u200d\ufe0f]/gu," ").replace(/(.)\1{3,}/gu,"$1$1$1").replace(/\s+/g," ").trim();
