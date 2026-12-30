@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><title>YouTube phone overlay setup</title><link rel="stylesheet" href="fonts.css"><style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;background:#0b0a0d;color:#f6f3ff;font:500 18px/1.5 Kanit,sans-serif;padding:24px 18px 60px}h1{font:800 40px/1.05 "Barlow C",Kanit,sans-serif;margin:0 0 8px}h2{font-size:21px;margin:30px 0 8px}p{margin:0 0 12px}ol{padding-left:22px;margin:0}li{margin-bottom:9px}a{color:#c9b8ff}
+input,textarea{width:100%;font:500 17px Kanit,sans-serif;padding:12px;border-radius:8px;border:1px solid #55506a;background:#17151c;color:#fff}textarea{height:130px;resize:vertical}
+button{font:700 19px Kanit,sans-serif;border:0;border-radius:8px;padding:13px 22px;background:#e8352b;color:#fff;margin:12px 10px 0 0;cursor:pointer}button.b{background:#2a2633}:focus-visible{outline:3px solid #c9b8ff;outline-offset:2px}
+.r{background:#17151c;border-radius:8px;padding:12px 14px;margin-top:14px;overflow-wrap:anywhere}.ok{color:#5ee29a}.no{color:#ff9a8f}[hidden]{display:none}
+</style></head><body><h1>YouTube overlay for your phone</h1><p>Makes one link for CX Live: quiz, pop-ups and chat voice. No PC needed. Your key goes only to Google, and isn't saved on this page.</p>
+<h2>1. Paste your Google API key</h2><input id="k" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Google API key"><button id="go">Check key</button>
+<div class="r" id="a" role="status" hidden></div><div class="r" id="v" hidden></div>
+<div id="out" hidden><h2>2. Copy this link into CX Live</h2><textarea id="l" readonly aria-label="Overlay link"></textarea><button id="c">Copy link</button><button class="b" id="t">Test voice here</button><p style="margin-top:14px">Keep this link private, because it contains your key.</p></div>
+<script src="settings.js?v=4"></script><script>
+const $=i=>document.getElementById(i);let tts=false,mp3="";
+function say(id,ok,t){$(id).hidden=false;$(id).className="r "+(ok?"ok":"no");$(id).textContent=t}
+$("go").onclick=async()=>{const k=$("k").value.trim();$("out").hidden=true;$("v").hidden=true;if(!k)return say("a",false,"Paste your key first.");say("a",true,"Checking...");
+  try{const r=await fetch("https://youtube.googleapis.com/youtube/v3/channels?part=snippet&id="+YOUTUBE_IRL.channelId+"&key="+encodeURIComponent(k)),j=await r.json();if(!r.ok)throw new Error(j.error.message);say("a",true,"YouTube chat: ready. Channel found: "+(j.items&&j.items[0]?j.items[0].snippet.title:"not found"))}catch(e){return say("a",false,"YouTube chat isn't working yet. Google says: "+e.message)}
+  tts=false;try{const r=await fetch("https://texttospeech.googleapis.com/v1/text:synthesize?key="+encodeURIComponent(k),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({input:{text:"สวัสดีครับ พร้อมไลฟ์แล้ว"},voice:{languageCode:"th-TH",name:"th-TH-Standard-A"},audioConfig:{audioEncoding:"MP3"}})}),j=await r.json();if(!r.ok)throw new Error(j.error.message);tts=true;mp3=j.audioContent;say("v",true,"Chat voice: ready.")}catch(e){say("v",false,"Chat voice is off. The quiz and pop-ups will still work. Google says: "+e.message)}
+  $("l").value=location.href.split(/[?#]/)[0].replace(/setup\.html$/,"")+"?chat=youtube&irl=1"+(tts?"&voice=1":"")+"#key="+encodeURIComponent(k);$("t").hidden=!tts;$("out").hidden=false};
+$("c").onclick=async()=>{try{await navigator.clipboard.writeText($("l").value)}catch{$("l").select();document.execCommand("copy")}$("c").textContent="Copied";setTimeout(()=>$("c").textContent="Copy link",2000)};
+$("t").onclick=()=>new Audio("data:audio/mp3;base64,"+mp3).play();
+</script></body></html>

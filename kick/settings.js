@@ -49,3 +49,28 @@ const YOUTUBE = {
     { cmd: "ask",     title: "มีคำถามเรื่องซ้อม?",         text: "Ask me about your training",       action: "LINE: chotibund", qr: "qr-line.svg" }
   ]
 };
+
+// YOUTUBE FROM YOUR PHONE (CX Live). Replaces the YouTube links above when the link has &irl=1
+const YOUTUBE_IRL = {
+  channelId: "UC8z5svzf5iYQCtMyRisQHzQ",
+  links: YOUTUBE.links.filter(l => l.cmd !== "kick").map(l => l.cmd === "sub" ? { ...l, text: "Subscribe for the next live" } : l)
+};
+
+// TIKTOK. No QR codes, links or other apps' names here: TikTok can restrict your LIVE for them.
+const TIKTOK = {
+  sources: ["tiktok"],
+  bosses: ["Coach Sam Thailand", "samchotibund", "coachsamthailand"],
+  quizEveryMinutes: 4,
+  quizSeconds: 45,
+  callToAction: "พิมพ์ 1 2 3 หรือ 4",
+  topAction: "พิมพ์ !top เพื่อดูอันดับ",
+  linkEveryMinutes: 3,
+  linkSeconds: 14,
+  links: [
+    { cmd: "follow", title: "กดติดตามไว้เลย",          text: "Follow for the next ride" },
+    { cmd: "ask",    title: "มีคำถามเรื่องซ้อม?",       text: "Ask me in the comments" },
+    { cmd: "talk",   title: "ทักทายกันได้เลย",         text: "Comments get read out loud" },
+    { cmd: "share",  title: "มีเพื่อนชอบปั่นไหม?",       text: "Share this ride with them" },
+    { cmd: "quiz",   title: "เล่นควิซกับโค้ชแซม",   text: "A new question every few minutes" }
+  ]
+};

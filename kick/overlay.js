@@ -1,7 +1,7 @@
-const P=new URLSearchParams(location.search),YT=P.get("chat")==="youtube",S=YT?{...SETTINGS,...YOUTUBE}:SETTINGS,$=i=>document.getElementById(i),sleep=s=>new Promise(r=>setTimeout(r,s*1000));
+const P=new URLSearchParams(location.search),H=new URLSearchParams(location.hash.slice(1)),CHAT=P.get("chat")||"kick",YT=CHAT!=="kick",S={...SETTINGS,...(CHAT==="youtube"?YOUTUBE:CHAT==="tiktok"?TIKTOK:{}),...(P.has("irl")?YOUTUBE_IRL:{})},$=i=>document.getElementById(i),sleep=s=>new Promise(r=>setTimeout(r,s*1000));
 const DEMO=P.has("demo"),SHOW=P.get("show")||"all",wantQuiz=SHOW!=="links",wantLinks=SHOW!=="quiz";
 (P.get("pos")||"").split("-").forEach(c=>c&&document.body.classList.add(c));
-const KEY=YT?"tny-":"tnq-";
+const KEY=CHAT==="tiktok"?"tnt-":YT?"tny-":"tnq-";
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch{return d}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}}};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9.:]+/g," ").trim();
@@ -37,7 +37,7 @@ async function board(){const top=Object.values(scores).sort((a,b)=>b.p-a.p).slic
   show("board",true);await sleep(DEMO?5:9);show("board",false);await sleep(.5)}
 let li=store.get("li",0);
 async function link(l){if(!l){l=S.links[li%S.links.length];store.set("li",++li)}const b=document.createElement("div");b.className="body";
-  const el=(t,c,x)=>Object.assign(document.createElement(t),{className:c,textContent:x});b.append(el("h2","",l.title),el("p","",l.text),el("div",l.small?"a sm":"a",l.action));
+  const el=(t,c,x)=>Object.assign(document.createElement(t),{className:c,textContent:x});b.append(el("h2","",l.title),el("p","",l.text),...(l.action?[el("div",l.small?"a sm":"a",l.action)]:[]));
   const im=new Image;im.src=l.qr||"mark.png";im.className=l.qr?"qr":"mk";$("link").replaceChildren(b,im);
   try{await im.decode()}catch{}
   show("link",true);await sleep(DEMO?5:S.linkSeconds);show("link",false);await sleep(.5)}
@@ -54,13 +54,45 @@ function onChat(id,name,text,boss){text=text.trim();
 
 // YouTube chat arrives through the free Social Stream Ninja extension
 const plain=h=>{const d=new DOMParser().parseFromString(String(h??""),"text/html");return (d.body.textContent||"").trim()};
-function connectYT(){const id=new URLSearchParams(location.hash.slice(1)).get("session")||"";if(!id)return dbg("no session in the link");
+function connectYT(){const id=H.get("session")||"";if(!id)return dbg("no session in the link");
   const w=new WebSocket("wss://io.socialstream.ninja/join/"+encodeURIComponent(id)+"/4");
   w.onopen=()=>{chatOK=true;back=1;dbg()};
   w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m&&m.contents)m=m.contents;for(const d of Array.isArray(m)?m:[m]){if(!d||!d.chatname||!d.chatmessage||d.event||(d.type&&!S.sources.includes(d.type)))continue;
     const name=plain(d.chatname).replace(/^@/,""),text=d.textonly?String(d.chatmessage):plain(d.chatmessage);lastHeard=Date.now();dbg();
     onChat("y"+(d.userid||name),name,text,!!d.mod||S.bosses.some(b=>norm(b)===norm(name)))}};
   w.onclose=()=>{chatOK=false;dbg("reconnecting");setTimeout(connectYT,back*1000);back=Math.min(back*2,30)}}
+// YouTube chat straight from Google, for the phone. Needs your own free API key in the link.
+const G="https://youtube.googleapis.com/youtube/v3/",opened=Date.now();
+async function api(path,q){const r=await fetch(G+path+"?"+new URLSearchParams({...q,key:H.get("key")}));const j=await r.json();if(!r.ok){const e=new Error(j.error?j.error.message:r.status);e.code=r.status;e.why=((j.error&&j.error.errors)||[{}])[0].reason;throw e}return j}
+async function findChat(n){let ids=H.get("video")?[H.get("video")]:[];
+  if(!ids.length)ids=((await api("playlistItems",{part:"contentDetails",maxResults:10,playlistId:"UU"+S.channelId.slice(2)})).items||[]).map(i=>i.contentDetails.videoId);
+  if(n%10===4)try{ids.push(...((await api("search",{part:"id",channelId:S.channelId,eventType:"live",type:"video"})).items||[]).map(i=>i.id.videoId))}catch{}
+  if(!ids.length)return;const v=(await api("videos",{part:"liveStreamingDetails",id:[...new Set(ids)].join(",")})).items||[];
+  const l=v.find(x=>x.liveStreamingDetails&&x.liveStreamingDetails.activeLiveChatId&&x.liveStreamingDetails.actualStartTime&&!x.liveStreamingDetails.actualEndTime);return l&&l.liveStreamingDetails.activeLiveChatId}
+function fromGoogle(j){for(const i of j.items||[]){const s=i.snippet||{},a=i.authorDetails||{};if(s.type!=="textMessageEvent"&&s.type!=="superChatEvent")continue;if(new Date(s.publishedAt)<opened)continue;
+    const t=s.type==="superChatEvent"?((s.superChatDetails||{}).userComment||""):(s.displayMessage||""),name=(a.displayName||"").replace(/^@/,"");if(!t)continue;lastHeard=Date.now();onChat("y"+a.channelId,name,t,!!(a.isChatOwner||a.isChatModerator));voice(name,t)}}
+// the server sends a list of JSON objects bit by bit: hand over each one as soon as it is complete
+async function readStream(r,on){const rd=r.body.getReader(),td=new TextDecoder;let buf="",i=0,depth=0,start=-1,str=false,esc=false;
+  for(;;){const{done,value}=await rd.read();if(done)return;buf+=td.decode(value,{stream:true});
+    for(;i<buf.length;i++){const c=buf[i];if(str){if(esc)esc=false;else if(c==="\\")esc=true;else if(c==='"')str=false}else if(c==='"')str=true;else if(c==="{"){if(!depth++)start=i}else if(c==="}"&&!--depth){on(JSON.parse(buf.slice(start,i+1)));buf=buf.slice(i+1);i=-1}}}}
+async function direct(){let n=0;for(;;){let chat;try{chat=await findChat(n++)}catch(e){dbg(e.message);await sleep(e.why==="quotaExceeded"?900:60);continue}
+    if(!chat){dbg("no live found yet");await sleep(30);continue}
+    chatOK=true;dbg("reading YouTube chat");let page="",bad=0;
+    while(bad<4){const t0=Date.now();try{const r=await fetch(G+"liveChat/messages/stream?"+new URLSearchParams({part:"snippet,authorDetails",liveChatId:chat,key:H.get("key"),...(page?{pageToken:page}:{})}));let ended=false,err=null;
+        await readStream(r,j=>{if(j.error)err=j.error;else{fromGoogle(j);if(j.nextPageToken)page=j.nextPageToken;if(j.offlineAt)ended=true}});
+        if(err){dbg(err.message);const why=((err.errors||[{}])[0]||{}).reason;if(why==="quotaExceeded"){chatOK=false;await sleep(900)}if(/liveChatEnded|liveChatNotFound|liveChatDisabled/.test(why||""))break;bad++}else{bad=0;chatOK=true}if(ended)break}catch(e){bad++;chatOK=navigator.onLine!==false&&bad<3;dbg("connection lost, retrying")}
+      const used=(Date.now()-t0)/1000;await sleep(Math.max(round?.5:3,(round?6:10)-used))}      // keeps a full day of streaming inside Google's free limit
+    chatOK=false;await sleep(15)}}
+// read chat out loud on the phone
+const lines=[];let talking=false,mouth=null,voiceOff=!P.has("voice");
+function voice(name,text){if(voiceOff)return;const t=clean(name,text);if(!t)return;lines.push(t);if(lines.length>5)lines.shift();speak()}
+async function speak(){if(talking||!lines.length)return;talking=true;const t=lines.shift(),th=isThai(t);
+  try{const day=new Date().toDateString(),u=store.get("chars",{}),n=(u.day===day?u.n:0)+t.length;
+    if(n>50000)throw new Error("daily voice limit reached");                                       // stays far below the free monthly allowance
+    const r=await fetch("https://texttospeech.googleapis.com/v1/text:synthesize?key="+encodeURIComponent(H.get("key")||""),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({input:{text:t},voice:th?{languageCode:"th-TH",name:"th-TH-Standard-A"}:{languageCode:"en-GB",name:"en-GB-Standard-A"},audioConfig:{audioEncoding:"MP3",speakingRate:1.05}})}),j=await r.json();
+    if(!r.ok){if(r.status===403||r.status===400)voiceOff=true;throw new Error(j.error.message)}
+    store.set("chars",{day,n});mouth=new Audio("data:audio/mp3;base64,"+j.audioContent);await new Promise((ok,no)=>{mouth.onended=ok;mouth.onerror=no;setTimeout(ok,3e4);mouth.play().catch(no)})}catch(e){dbg("voice: "+(e.message||"blocked"))}
+  talking=false;setTimeout(speak,250)}
 let ki=0,back=1;
 function connect(){const k=S.chatKeys[ki%S.chatKeys.length],w=new WebSocket("wss://ws-us2.pusher.com/app/"+k+"?protocol=7&client=js&version=8.4.0&flash=false");let ping,seen=Date.now();
   w.onmessage=e=>{seen=Date.now();let m;try{m=JSON.parse(e.data)}catch{return}
@@ -73,11 +105,12 @@ function connect(){const k=S.chatKeys[ki%S.chatKeys.length],w=new WebSocket("wss
   w.onclose=()=>{clearInterval(ping);chatOK=false;dbg("reconnecting");setTimeout(connect,back*1000);back=Math.min(back*2,30)}}
 function dbg(x){if(!P.has("debug"))return;$("dbg").style.display="block";$("dbg").textContent="Chat: "+(chatOK?"connected":"not connected")+(lastHeard?" | last message "+new Date(lastHeard).toLocaleTimeString():"")+(x?" | "+x:"")}
 if(S.topAction)document.querySelector("#board .foot :last-child").textContent=S.topAction;
-if(YT)document.body.classList.add("yt");
+if(YT)document.body.classList.add("yt");if(CHAT==="tiktok")document.body.classList.add("tt");
 dbg();
+if(H.get("key")&&P.has("testvoice"))setTimeout(()=>{voice("Coach Sam","hello, chat voice is working");voice("โค้ชแซม","สวัสดีครับ เสียงใช้ได้แล้ว")},1500);
 if(DEMO){const names=["RunnerJay","mek_bkk","TriDad42","fastfeet","NokIRL","SomchaiRuns","gymrat99"];scores={};
   setInterval(()=>{if(round){const i=Math.random()*names.length|0;const ok=round.opts.findIndex(o=>o.ok);onChat("d"+i,names[i],String((Math.random()<.6?ok:Math.random()*4|0)+1),false)}},900);
   (async()=>{for(;;){if(wantQuiz)await quiz();if(wantLinks)await link();}})();
-}else{YT?connectYT():connect();
+}else{H.get("key")?direct():YT?connectYT():connect();
   if(wantQuiz)setTimeout(()=>{add("quiz",quiz);setInterval(()=>add("quiz",quiz),S.quizEveryMinutes*6e4)},S.quizFirstAfterMinutes*6e4);
   if(wantLinks)setTimeout(()=>{add("link",()=>link());setInterval(()=>add("link",()=>link()),S.linkEveryMinutes*6e4)},S.linkFirstAfterMinutes*6e4)}

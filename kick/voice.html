@@ -9,26 +9,14 @@ button{font:700 18px Kanit,sans-serif;border:0;border-radius:8px;padding:12px 18
 <div class="row"><button class="go" id="go">Start</button><button id="skip">Skip</button><button id="mute">Mute</button><button id="test">Test voices</button></div>
 <div id="st" role="status">Press Start.</div>
 <label><span>Volume</span><input type="range" id="vol" min="0" max="1" step=".05" value="1"></label><label><span>Speed</span><input type="range" id="rate" min=".7" max="1.6" step=".05" value="1.1"></label>
-<ul id="log"></ul><script>
+<ul id="log"></ul><script src="say.js"></script><script>
 const $=i=>document.getElementById(i),mem={get(k){try{return localStorage.getItem("tnv-"+k)}catch{}},set(k,v){try{localStorage.setItem("tnv-"+k,v)}catch{}}};
-const BAD=/\b(fuck\w*|cunt|nigg\w*|fagg?ot\w*|rape\w*|retard\w*|whore|bitch\w*)\b|ควย|เย็ด|หีแม่|สัส|เหี้ย|ไอ้สัตว์/i;
 $("sid").value=new URLSearchParams(location.hash.slice(1)).get("session")||mem.get("sid")||"";for(const k of["vol","rate"]){const v=mem.get(k);if(v)$(k).value=v;$(k).oninput=()=>mem.set(k,$(k).value)}
 let queue=[],talking=false,muted=false,ws,on=false,open=false,back=1,last=new Map;
-const isThai=t=>/[\u0E00-\u0E7F]/.test(t);
 function voice(th){const v=speechSynthesis.getVoices().filter(x=>x.lang.replace("_","-").toLowerCase().startsWith(th?"th":"en"));return v.find(x=>/natural/i.test(x.name)&&(th||/en-GB/i.test(x.lang)))||v.find(x=>/natural/i.test(x.name))||v[0]}
 function status(x){const t=voice(true),e=voice(false);$("st").textContent=(x||(on?(open?"Listening to chat":"Connecting..."):"Press Start."))+"\nThai voice: "+(t?t.name:"none found. Open this page in Microsoft Edge")+"\nEnglish voice: "+(e?e.name:"none found")}
 speechSynthesis.onvoiceschanged=()=>status();
 const plain=h=>{const d=new DOMParser().parseFromString(String(h??""),"text/html");return (d.body.textContent||"").trim()};
-const BOTS=/^@?(botrix|nightbot|streamelements|streamlabs|moobot|kickbot|fossabot)$/i;
-function clean(name,text){
-  if(BOTS.test(name.trim()))return null;                             // chat bots
-  if(/^!?[1-4][.)!]*$/.test(text)||text[0]==="!")return null;          // quiz answers and commands
-  if(BAD.test(text)||BAD.test(name))return null;
-  text=text.replace(/https?:\/\/\S+|www\.\S+|\b\S+\.(com|net|org|gg|me|co|ly)\/\S*/gi," ").replace(/:[\w-]+:/g," ").replace(/[\p{Extended_Pictographic}\u200d\ufe0f]/gu," ").replace(/(.)\1{3,}/gu,"$1$1$1").replace(/\s+/g," ").trim();
-  if(!/[\p{L}\p{N}]/u.test(text))return null;
-  if(text.length>180)text=text.slice(0,180);
-  name=name.replace(/^@/,"").replace(/-[a-z0-9]{3,6}$/i,"").replace(/[_.\d]+/g," ").trim()||"Someone";
-  return isThai(text)?name+" บอกว่า "+text:name+" says "+text}
 function add(name,text){const say=clean(name,text),li=document.createElement("li");li.textContent=name+": "+text;if(!say||muted)li.className="s";$("log").prepend(li);while($("log").children.length>12)$("log").lastChild.remove();
   if(!say||muted)return;const k=name+text;if(Date.now()-(last.get(k)||0)<3e4)return;last.set(k,Date.now());if(last.size>200)last.delete(last.keys().next().value);
   queue.push(say);if(queue.length>6)queue.shift();next()}
