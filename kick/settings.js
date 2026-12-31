@@ -5,7 +5,10 @@ const SETTINGS = {
   channelId: 255819,             // your Kick channel number, don't change
 
   // ALERTS (alerts.html)
-  alerts: { seconds: 6, volume: 0.8, minKicks: 1 },
+  alerts: { volume: 0.8, minKicks: 1 },
+
+  // LIVE CHAT BOX (chat.html): how long each message stays, 0 = until pushed off
+  chat: { holdSeconds: 45 },
 
   // QUIZ
   quizFirstAfterMinutes: 2,      // first question after the overlay opens
