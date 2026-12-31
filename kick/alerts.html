@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tri Nirvana alerts</title><link rel="stylesheet" href="fonts.css"><style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:transparent}
+body{--v:min(calc(100vw/80),calc(100vh/50));font-family:"Barlow C",Kanit,sans-serif;font-weight:800;color:#0b0a0d}
+#a{position:absolute;left:50%;top:50%;width:calc(var(--v)*80);height:calc(var(--v)*50);margin:calc(var(--v)*-25) 0 0 calc(var(--v)*-40);visibility:hidden}
+#a.on{visibility:visible}
+#rays{position:absolute;left:50%;top:41%;width:calc(var(--v)*58);height:calc(var(--v)*58);margin:calc(var(--v)*-29);border-radius:50%;opacity:0;background:repeating-conic-gradient(#e8352b 0 7deg,#0b0a0d 7deg 14deg);-webkit-mask:radial-gradient(#000 30%,transparent 49%);mask:radial-gradient(#000 30%,transparent 49%)}
+#bib{position:absolute;left:calc(var(--v)*7);right:calc(var(--v)*7);bottom:calc(var(--v)*2);height:calc(var(--v)*25);background:var(--paper);color:var(--ink);border-radius:calc(var(--v)*1.4);overflow:hidden;transform:translateY(130%);display:flex;flex-direction:column;--paper:#f6f3ff;--ink:#0b0a0d;--strip:#e8352b;--st:#fff}
+#strip{display:flex;justify-content:space-between;align-items:center;background:var(--strip);color:var(--st);padding:0 calc(var(--v)*5.2);height:calc(var(--v)*5.4);font-size:calc(var(--v)*2.75);flex:none}
+#bib:before,#bib:after{content:"";position:absolute;top:calc(var(--v)*1.75);width:calc(var(--v)*1.9);height:calc(var(--v)*1.9);border-radius:50%;background:#0b0a0d;border:calc(var(--v)*.35) solid #cfcad8}#bib:before{left:calc(var(--v)*1.7)}#bib:after{right:calc(var(--v)*1.7)}
+#mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 calc(var(--v)*3) calc(var(--v)*.8);min-width:0}
+#big{font-size:calc(var(--v)*12);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#line{font-size:calc(var(--v)*4);line-height:1.15;font-weight:700;margin-top:calc(var(--v)*.4);white-space:nowrap;color:var(--sub,#a31d15)}
+#h{position:absolute;left:50%;bottom:calc(var(--v)*21.2);width:calc(var(--v)*30);margin-left:calc(var(--v)*-15);transform:translate(-190%,120%) rotate(-50deg)}
+.sub #bib{--strip:#c9b8ff;--st:#0b0a0d;--sub:#5a3fae}.gift #bib{--paper:#e8352b;--ink:#fff;--strip:#0b0a0d;--sub:#fff}.raid #bib,.kicks #bib{--paper:#0b0a0d;--ink:#f6f3ff;--sub:#c9b8ff}.kicks #bib{--strip:#c9b8ff;--st:#0b0a0d}
+.p{position:absolute;left:50%;bottom:calc(var(--v)*25);width:calc(var(--v)*.9);height:calc(var(--v)*3.4);border-radius:calc(var(--v)*.4);opacity:0}
+.sizing{outline:4px dashed #c9b8ff;outline-offset:-4px}
+#dbg{position:fixed;left:0;top:0;background:#000;color:#fff;font:14px monospace;padding:6px;display:none}
+</style></head><body><div id="a"><div id="rays"></div><div id="bib"><div id="strip"><span id="s1"></span><span>Tri Nirvana</span></div><div id="mid"><div id="big"></div><div id="line"></div></div></div><img id="h" src="mark-big.png" alt=""></div><div id="dbg"></div>
+<script src="settings.js?v=6"></script><script src="alerts.js?v=6"></script></body></html>

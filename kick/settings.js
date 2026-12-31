@@ -2,6 +2,10 @@
 const SETTINGS = {
   channel: "samthailand",
   chatroomId: 255815,            // your Kick chat number, don't change
+  channelId: 255819,             // your Kick channel number, don't change
+
+  // ALERTS (alerts.html)
+  alerts: { seconds: 6, volume: 0.8, minKicks: 1 },
 
   // QUIZ
   quizFirstAfterMinutes: 2,      // first question after the overlay opens
