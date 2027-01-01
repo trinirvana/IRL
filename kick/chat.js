@@ -15,7 +15,7 @@ function say(d){const plainText=d.text.replace(/\[emote:\d+:([^\]]*)\]/g,"$1").t
   if(!role&&/samthailand|coach sam|trinirvana/i.test(plainText))w.classList.add("at");
   im.className="i";im.src=d.img||"coin-"+({host:"gold",mod:"lilac",sub:"gold"}[role]||"silver")+".webp";im.onerror=()=>{im.onerror=null;im.src="coin-silver.webp"};
   if(d.reply)b.append(el("span","r","Replying to "+d.reply));
-  const n=el("span","n");const tag={host:"Host",mod:"Mod",sub:d.months>1?"Sub "+d.months:"Sub",vip:"VIP",og:"OG"}[role];if(tag)n.append(el("em","",tag));const nm=el("span","",d.name);nm.style.color=role==="host"?"#ffe9bf":lift(d.color)||hue(d.name);n.append(nm);b.append(n);
+  const n=el("span","n");const tag=role==="sub"&&d.tag?d.tag:{host:"Host",mod:"Mod",sub:d.months>1?"Sub "+d.months:"Sub",vip:"VIP",og:"OG"}[role];if(tag)n.append(el("em","",tag));const nm=el("span","",d.name);nm.style.color=role==="host"?"#ffe9bf":lift(d.color)||hue(d.name);n.append(nm);b.append(n);
   let t=d.text.length>260&&!d.text.includes("[emote:")?d.text.slice(0,260)+"…":d.text;body(b,t);m.append(im,b);o.append(m);w.append(o);box.append(w);
   const row={id:d.id,uid:d.uid,w,t:Date.now()};rows.push(row);requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("on")));
   while(rows.length>MAX)rows.shift().w.remove();trim()}
@@ -42,9 +42,11 @@ function kick(){const w=new WebSocket("wss://ws-us2.pusher.com/app/"+SETTINGS.ch
 const strip=h=>new DOMParser().parseFromString(String(h).replace(/<img[^>]*alt="([^"]*)"[^>]*>/gi,"$1"),"text/html").body.textContent;
 function ninja(){const id=H.get("session");if(!id)return dbg("no session in the link");const src=(SRC==="tiktok"?TIKTOK:YOUTUBE).sources,w=new WebSocket("wss://io.socialstream.ninja/join/"+encodeURIComponent(id)+"/4");
   w.onopen=()=>{ok=true;back=1;dbg()};w.onclose=()=>again(ninja);
-  w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m&&m.contents)m=m.contents;for(const d of Array.isArray(m)?m:[m]){if(!d||!d.chatname||!d.chatmessage||d.event||(d.type&&!src.includes(d.type)))continue;last=Date.now();dbg();
-    const name=strip(d.chatname).replace(/^@/,"");say({id:d.id,uid:d.userid||name,name,text:d.textonly?String(d.chatmessage):strip(d.chatmessage),color:d.nameColor,img:/^https:/.test(d.chatimg||"")?d.chatimg:"",role:bosses.some(b=>norm(b)===norm(name))?"host":d.mod?"mod":d.membership||d.hasMembership?"sub":""})}}}
+  w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m&&m.contents)m=m.contents;for(const d of Array.isArray(m)?m:[m]){if(!d||!d.chatname||!d.chatmessage||(d.event&&!/^super(chat|sticker)$/.test(d.event))||(d.type&&!src.includes(d.type)))continue;last=Date.now();dbg();
+    const name=strip(d.chatname).replace(/^@/,"");say({id:d.id,uid:d.userid||name,name,text:d.textonly?String(d.chatmessage):strip(d.chatmessage),color:d.nameColor,img:/^https:/.test(d.chatimg||"")?d.chatimg:"",role:bosses.some(b=>norm(b)===norm(name))?"host":d.mod?"mod":d.membership||d.hasMembership||d.hasDonation?"sub":"",tag:d.hasDonation?strip(d.hasDonation):SRC==="youtube"?"Member":""})}}}
+const hubOn=()=>{const b=new BroadcastChannel("tn-google");b.onmessage=e=>{const i=e.data&&e.data.g;if(!i)return;ok=true;last=Date.now();dbg();const s=i.snippet||{},a=i.authorDetails||{},sc=s.type==="superChatEvent"?s.superChatDetails||{}:null;if(s.type==="messageDeletedEvent")return drop(r=>r.id===(s.messageDeletedDetails||{}).deletedMessageId);if(s.type!=="textMessageEvent"&&!sc)return;
+  say({id:i.id,uid:a.channelId,name:(a.displayName||"").replace(/^@/,""),text:sc?sc.userComment||"Super Chat":s.displayMessage||"",img:a.profileImageUrl,role:a.isChatOwner?"host":sc?"sub":a.isChatModerator?"mod":a.isChatSponsor?"sub":"",tag:sc?sc.amountDisplayString:""})}};
 const DEMO=[{name:"RunnerJay",text:"morning from Leeds! how far today?"},{name:"mek_bkk",text:"สวัสดีครับโค้ช วันนี้วิ่งกี่โล",role:"sub",months:4},{name:"samthailand",text:"15 km easy, then coffee",role:"host"},{name:"TriDad42",text:"what's your FTP these days",role:"mod"},{name:"fastfeet",text:"Coach Sam that sunrise is unreal"},{name:"NokIRL",text:"haha same",reply:"RunnerJay"}];
 if(P.has("sizing")||P.has("demo")){const s=P.has("sizing");if(s)document.body.classList.add("sizing");if(!s)document.body.style.background="linear-gradient(#26303a,#0f1216)";let i=0;const go=()=>say({...DEMO[i%DEMO.length],id:i,uid:i++});for(let k=0;k<(s?6:2);k++)setTimeout(go,k*(s?60:500));if(!s)setInterval(go,1700)}
-else SRC==="youtube"||SRC==="tiktok"?ninja():kick();
+else P.has("hub")?hubOn():SRC==="youtube"||SRC==="tiktok"?ninja():kick();
 dbg();

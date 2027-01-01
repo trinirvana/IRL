@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Tri Nirvana overlay</title><style>
+html,body{margin:0;height:100%;overflow:hidden;background:transparent}iframe{position:absolute;border:0;background:transparent;color-scheme:normal}
+#chat{left:1.5vw;bottom:3vh;width:25vw;height:50vh}#quiz{right:1.5vw;bottom:2vh;width:40vw;height:60vh}#alerts{left:50%;top:1vh;width:72vh;height:57vh;margin-left:-36vh}#gps{left:1.5vw;top:3vh;width:44vh;height:18.5vh}
+@media(orientation:portrait){#chat{left:3vw;bottom:37vh;width:62vw;height:22vh}#quiz{left:3vw;right:auto;bottom:3vh;width:94vw;height:34vh}#alerts{top:13vh;width:78vw;height:62vw;margin-left:-39vw}#gps{left:3vw;top:4vh;width:62vw;height:26vw}
+ .tt #quiz{left:0;bottom:0;width:100vw;height:100vh}}
+.sizing{outline:4px dashed #c9b8ff;outline-offset:-4px}
+</style></head><body><script>
+const P=new URLSearchParams(location.search),H=new URLSearchParams(location.hash.slice(1)),src=P.get("chat")||"kick",tt=src==="tiktok",key=H.get("key"),off=(P.get("off")||"").split(","),mode=P.has("sizing")?"sizing=1":P.has("demo")?"demo=1":"";
+if(tt)document.body.className="tt";if(P.has("sizing"))document.body.classList.add("sizing");if(P.has("demo"))document.body.style.background="linear-gradient(#26303a,#0f1216)";
+const c=src==="kick"?"":"chat="+src,keep=n=>{const v=H.get(n);return v?n+"="+encodeURIComponent(v):""},q=(p,a,h=[])=>p+"?"+a.filter(Boolean).join("&")+(h.filter(Boolean).length?"#"+h.filter(Boolean).join("&"):"");
+function add(id,u){if(off.includes(id))return;const f=document.createElement("iframe");f.id=id;f.allow="autoplay; geolocation";f.title=id;f.src=u;document.body.append(f)}
+// with a Google key only the quiz talks to Google, and shares what it hears with the chat box and alerts
+if(!tt)add("chat",q("chat.html",[c,key&&"hub=1",mode],[keep("session")]));
+add("quiz",q("index.html",[c,P.has("irl")&&"irl=1",tt?"pos=tiktok":"fit=1",P.has("voice")&&"voice=1",mode],[keep("session"),keep("key"),keep("video")]));
+if(P.has("gps")||H.get("rt")||H.get("hr"))add("gps",q("gps.html",[P.get("mode")&&"mode="+P.get("mode"),mode],[keep("rt"),keep("hr")]));
+add("alerts",q("alerts.html",[c,key&&"hub=1",mode],[keep("session")]));
+if(mode==="demo=1")document.querySelectorAll("iframe").forEach(f=>f.onload=()=>f.contentDocument.body.style.background="transparent");
+</script></body></html>

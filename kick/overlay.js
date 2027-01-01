@@ -41,8 +41,8 @@ async function board(){const top=Object.values(scores).sort((a,b)=>b.p-a.p).slic
   show("board",true);await sleep(DEMO?5:9);show("board",false);await sleep(.5)}
 let li=store.get("li",0);
 async function link(l){if(!l){l=S.links[li%S.links.length];store.set("li",++li)}const b=document.createElement("div");b.className="body";
-  const el=(t,c,x)=>Object.assign(document.createElement(t),{className:c,textContent:x});b.append(el("h2","",l.title),el("p","",l.text),...(l.action?[el("div",l.small?"a sm":"a",l.action)]:[]));
-  const im=new Image;im.src=l.qr||"mark.png";im.className=l.qr?"qr":"mk";$("link").replaceChildren(b,im);
+  const el=(t,c,x)=>Object.assign(document.createElement(t),{className:c,textContent:x});b.append(el("h2","silv",l.title),el("p","",l.text),...(l.action?[el("div",l.small?"a sm":"a",l.action)]:[]));
+  const im=new Image;im.src=l.qr||"spin.webp";im.className=l.qr?"qr":"mk";$("lk").replaceChildren(b,im);
   try{await im.decode()}catch{}
   show("link",true);await sleep(DEMO?5:S.linkSeconds);show("link",false);await sleep(.5)}
 
@@ -66,6 +66,8 @@ function connectYT(){const id=H.get("session")||"";if(!id)return dbg("no session
     onChat("y"+(d.userid||name),name,text,!!d.mod||S.bosses.some(b=>norm(b)===norm(name)))}};
   w.onclose=()=>{chatOK=false;dbg("reconnecting");setTimeout(connectYT,back*1000);back=Math.min(back*2,30)}}
 // YouTube chat straight from Google, for the phone. Needs your own free API key in the link.
+const hub="BroadcastChannel" in self?new BroadcastChannel("tn-google"):null;let subsAt=0;
+async function subs(){if(!hub||Date.now()-subsAt<6e4)return;subsAt=Date.now();try{const c=((await api("channels",{part:"statistics",id:S.channelId})).items||[])[0];if(c&&!c.statistics.hiddenSubscriberCount)hub.postMessage({subs:+c.statistics.subscriberCount})}catch{}}
 const G="https://youtube.googleapis.com/youtube/v3/",opened=Date.now();
 async function api(path,q){const r=await fetch(G+path+"?"+new URLSearchParams({...q,key:H.get("key")}));const j=await r.json();if(!r.ok){const e=new Error(j.error?j.error.message:r.status);e.code=r.status;e.why=((j.error&&j.error.errors)||[{}])[0].reason;throw e}return j}
 async function findChat(n){let ids=H.get("video")?[H.get("video")]:[];
@@ -73,7 +75,7 @@ async function findChat(n){let ids=H.get("video")?[H.get("video")]:[];
   if(n%10===4)try{ids.push(...((await api("search",{part:"id",channelId:S.channelId,eventType:"live",type:"video"})).items||[]).map(i=>i.id.videoId))}catch{}
   if(!ids.length)return;const v=(await api("videos",{part:"liveStreamingDetails",id:[...new Set(ids)].join(",")})).items||[];
   const l=v.find(x=>x.liveStreamingDetails&&x.liveStreamingDetails.activeLiveChatId&&x.liveStreamingDetails.actualStartTime&&!x.liveStreamingDetails.actualEndTime);return l&&l.liveStreamingDetails.activeLiveChatId}
-function fromGoogle(j){for(const i of j.items||[]){const s=i.snippet||{},a=i.authorDetails||{};if(s.type!=="textMessageEvent"&&s.type!=="superChatEvent")continue;if(new Date(s.publishedAt)<opened)continue;
+function fromGoogle(j){for(const i of j.items||[]){const s=i.snippet||{},a=i.authorDetails||{};if(new Date(s.publishedAt)<opened)continue;if(hub)hub.postMessage({g:i});if(s.type!=="textMessageEvent"&&s.type!=="superChatEvent")continue;
     const t=s.type==="superChatEvent"?((s.superChatDetails||{}).userComment||""):(s.displayMessage||""),name=(a.displayName||"").replace(/^@/,"");if(!t)continue;lastHeard=Date.now();onChat("y"+a.channelId,name,t,!!(a.isChatOwner||a.isChatModerator));voice(name,t)}}
 // the server sends a list of JSON objects bit by bit: hand over each one as soon as it is complete
 async function readStream(r,on){const rd=r.body.getReader(),td=new TextDecoder;let buf="",i=0,depth=0,start=-1,str=false,esc=false;
@@ -82,7 +84,7 @@ async function readStream(r,on){const rd=r.body.getReader(),td=new TextDecoder;l
 async function direct(){let n=0;for(;;){let chat;try{chat=await findChat(n++)}catch(e){dbg(e.message);await sleep(e.why==="quotaExceeded"?900:60);continue}
     if(!chat){dbg("no live found yet");await sleep(30);continue}
     chatOK=true;dbg("reading YouTube chat");let page="",bad=0;
-    while(bad<4){const t0=Date.now();try{const r=await fetch(G+"liveChat/messages/stream?"+new URLSearchParams({part:"snippet,authorDetails",liveChatId:chat,key:H.get("key"),...(page?{pageToken:page}:{})}));let ended=false,err=null;
+    while(bad<4){const t0=Date.now();subs();try{const r=await fetch(G+"liveChat/messages/stream?"+new URLSearchParams({part:"snippet,authorDetails",liveChatId:chat,key:H.get("key"),...(page?{pageToken:page}:{})}));let ended=false,err=null;
         await readStream(r,j=>{if(j.error)err=j.error;else{fromGoogle(j);if(j.nextPageToken)page=j.nextPageToken;if(j.offlineAt)ended=true}});
         if(err){dbg(err.message);const why=((err.errors||[{}])[0]||{}).reason;if(why==="quotaExceeded"){chatOK=false;await sleep(900)}if(/liveChatEnded|liveChatNotFound|liveChatDisabled/.test(why||""))break;bad++}else{bad=0;chatOK=true}if(ended)break}catch(e){bad++;chatOK=navigator.onLine!==false&&bad<3;dbg("connection lost, retrying")}
       const used=(Date.now()-t0)/1000;await sleep(Math.max(round?.5:3,(round?6:10)-used))}      // keeps a full day of streaming inside Google's free limit

@@ -5,10 +5,13 @@ const SETTINGS = {
   channelId: 255819,             // your Kick channel number, don't change
 
   // ALERTS (alerts.html)
-  alerts: { volume: 0.8, minKicks: 1 },
+  alerts: { volume: 0.8, minKicks: 1, minCoins: 1, bigGiftCoins: 100 },   // TikTok gifts worth 100+ coins get the gold one
 
   // LIVE CHAT BOX (chat.html): how long each message stays, 0 = until pushed off
   chat: { holdSeconds: 45 },
+
+  // GPS PANEL (gps.html). The map stays covered until you are this far from where you started, and runs behind by the delay.
+  gps: { hideMetres: 500, mapDelaySeconds: 60, zoom: 15 },
 
   // QUIZ
   quizFirstAfterMinutes: 2,      // first question after the overlay opens

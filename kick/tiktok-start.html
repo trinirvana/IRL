@@ -1,9 +1,1 @@
-<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>TikTok starting screen</title><link rel="stylesheet" href="fonts.css"><style>
-*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}body{background:#0b0a0d;color:#f6f3ff;font-family:Kanit,sans-serif;text-align:center;--u:calc(100vw/108)}
-.rays{position:fixed;left:50%;top:39vh;width:320vh;height:320vh;margin:-160vh 0 0 -160vh;background:repeating-conic-gradient(#6b140f 0 6deg,#1a0908 6deg 12deg);animation:s 240s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
-main{position:relative;height:100%;padding-top:11vh}.en{font-family:"Barlow C",Kanit,sans-serif;font-weight:800}
-.k{display:inline-block;background:#e8352b;border-radius:var(--u);padding:calc(var(--u)*.6) calc(var(--u)*2.6);font-size:calc(var(--u)*5)}
-h1{font-size:calc(var(--u)*8.6);line-height:1.35;font-weight:700;margin-top:calc(var(--u)*2)}h2{font-size:calc(var(--u)*5.6);color:#c9b8ff}
-img{width:calc(var(--u)*52);margin:calc(var(--u)*3) auto 0;display:block}.d{font-size:calc(var(--u)*17);line-height:1.15;font-variant-numeric:tabular-nums;margin-top:calc(var(--u)*1.5)}.d.th{font:700 calc(var(--u)*9)/1.9 Kanit,sans-serif}
-</style></head><body><div class="rays"></div><main><div class="k en">Starting soon</div><h1>ปั่น Zwift ไปด้วยกัน</h1><h2 class="en">Ride with Coach Sam</h2><img src="badge.png" alt=""><div class="d en" id="d"></div></main>
-<script>const m=+(new URLSearchParams(location.search).get("min")||5),end=Date.now()+m*6e4,d=document.getElementById("d");function t(){const s=Math.max(0,Math.ceil((end-Date.now())/1000));if(s)d.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");else{d.className="d th";d.textContent="กำลังจะเริ่มแล้ว"}}t();setInterval(t,250)</script></body></html>
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><script>location.replace("start.html"+location.search)</script>
