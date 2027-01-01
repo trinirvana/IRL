@@ -16,8 +16,14 @@ body{font:700 calc(100vw/19.5*var(--z,1))/1.24 "Barlow C",Kanit,sans-serif;color
 .host .m,.at .m{background:linear-gradient(100deg,#a5150df5,#5a0c09ee) padding-box,linear-gradient(115deg,#fff2cf 0,#d69a36 20%,#7d4a10 48%,#d69a36 78%,#fff0c4 100%) border-box}
 .host .n em{background:#ffe0a0}.sub .m{background:linear-gradient(100deg,#241420f0,#0b0a0de6 60%) padding-box,linear-gradient(115deg,#fff2cf 0,#d69a36 20%,#6b4110 48%,#c98f34 78%,#fff0c4 100%) border-box}
 .sub .n em{background:#ffe0a0}
+/* see-through look for outdoor streams: outlined text, no boxes, except your own messages and mentions */
+.clear .w:not(.host):not(.at) .m{background:none;border-color:transparent;padding:.06em .3em .06em .1em;overflow:visible;text-shadow:0 .06em .2em #000c}
+.clear .w:not(.host):not(.at) .m:after{display:none}
+.clear .w:not(.host):not(.at) .b{-webkit-text-stroke:.17em #0b0a0d;paint-order:stroke fill;letter-spacing:.016em;overflow:visible;padding:.04em .1em}
+.clear .w>div{padding:.07em .1em}.clear .n em{-webkit-text-stroke:0;box-shadow:0 0 0 .1em #0b0a0d}.clear .r{color:#e6e1ee}
+.clear .i{filter:drop-shadow(0 .05em .12em #000)}.clear .e{filter:drop-shadow(0 .05em .1em #000a)}
 .sizing{outline:4px dashed #c9b8ff;outline-offset:-4px}
 #dbg{position:fixed;left:0;top:0;background:#000;color:#fff;font:14px monospace;padding:6px;display:none}
 @media(prefers-reduced-motion:reduce){.w{transition:opacity .2s}.m:after{display:none}}
 </style></head><body><div id="c"></div><div id="dbg"></div>
-<script src="say.js?v=8"></script><script src="settings.js?v=8"></script><script src="chat.js?v=8"></script></body></html>
+<script src="say.js?v=13"></script><script src="settings.js?v=13"></script><script src="chat.js?v=13"></script></body></html>

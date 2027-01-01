@@ -1,5 +1,6 @@
 const P=new URLSearchParams(location.search),H=new URLSearchParams(location.hash.slice(1)),SRC=P.get("chat"),C=SETTINGS.chat,$=i=>document.getElementById(i),box=$("c");
 const HOLD=+(P.get("hold")??C.holdSeconds),MAX=14;document.body.style.setProperty("--z",+P.get("size")||1);if(P.get("pos")==="top")document.body.classList.add("top");
+if(P.get("look")?P.get("look")==="clear":!SRC)document.body.classList.add("clear");      // Kick is see-through unless the link says look=box
 const bosses=SRC==="youtube"?YOUTUBE.bosses:SRC==="tiktok"?TIKTOK.bosses:[],norm=s=>String(s).toLowerCase().replace(/^@/,"").trim();
 const rows=[];
 // keep names readable on black: lift dark colours
@@ -47,6 +48,6 @@ function ninja(){const id=H.get("session");if(!id)return dbg("no session in the 
 const hubOn=()=>{const b=new BroadcastChannel("tn-google");b.onmessage=e=>{const i=e.data&&e.data.g;if(!i)return;ok=true;last=Date.now();dbg();const s=i.snippet||{},a=i.authorDetails||{},sc=s.type==="superChatEvent"?s.superChatDetails||{}:null;if(s.type==="messageDeletedEvent")return drop(r=>r.id===(s.messageDeletedDetails||{}).deletedMessageId);if(s.type!=="textMessageEvent"&&!sc)return;
   say({id:i.id,uid:a.channelId,name:(a.displayName||"").replace(/^@/,""),text:sc?sc.userComment||"Super Chat":s.displayMessage||"",img:a.profileImageUrl,role:a.isChatOwner?"host":sc?"sub":a.isChatModerator?"mod":a.isChatSponsor?"sub":"",tag:sc?sc.amountDisplayString:""})}};
 const DEMO=[{name:"RunnerJay",text:"morning from Leeds! how far today?"},{name:"mek_bkk",text:"สวัสดีครับโค้ช วันนี้วิ่งกี่โล",role:"sub",months:4},{name:"samthailand",text:"15 km easy, then coffee",role:"host"},{name:"TriDad42",text:"what's your FTP these days",role:"mod"},{name:"fastfeet",text:"Coach Sam that sunrise is unreal"},{name:"NokIRL",text:"haha same",reply:"RunnerJay"}];
-if(P.has("sizing")||P.has("demo")){const s=P.has("sizing");if(s)document.body.classList.add("sizing");if(!s)document.body.style.background="linear-gradient(#26303a,#0f1216)";let i=0;const go=()=>say({...DEMO[i%DEMO.length],id:i,uid:i++});for(let k=0;k<(s?6:2);k++)setTimeout(go,k*(s?60:500));if(!s)setInterval(go,1700)}
+if(P.has("sizing")||P.has("demo")){const s=P.has("sizing");if(s)document.body.classList.add("sizing");if(!s&&!P.has("bg"))document.body.style.background="linear-gradient(#26303a,#0f1216)";let i=0;const go=()=>say({...DEMO[i%DEMO.length],id:i,uid:i++});for(let k=0;k<(s?6:2);k++)setTimeout(go,k*(s?60:500));if(!s)setInterval(go,1700)}
 else P.has("hub")?hubOn():SRC==="youtube"||SRC==="tiktok"?ninja():kick();
 dbg();
