@@ -33,7 +33,7 @@ async function play(type,d){fill(type,d);const{v,i}=V[type],B=[...$("big").child
   await sleep(END-HIDE);v.className="";$("a").className="";v.pause();[...an,...out].forEach(x=>x.cancel());await sleep(.25)}
 const q=[];let busy=false;const seen=new Map,gifted=new Map;
 async function add(type,d){const k=type+"|"+(d.name||d.count)+"|"+(d.what||"")+(d.n||d.months||"");if(Date.now()-(seen.get(k)||0)<8000)return;seen.set(k,Date.now());   // Kick can send the same thing twice
-  if(type==="follow"&&q.length>5)return;q.push([type,d]);if(busy)return;busy=true;while(q.length){const j=q.shift();try{await play(...j)}catch(e){console.error(e)}}busy=false}
+  if(type==="follow"&&q.length>5)return;q.push([type,d]);if(busy)return;busy=true;while(q.length){const j=q.shift();if(parent!==self)parent.postMessage({alert:true},location.origin);try{await play(...j)}catch(e){console.error(e)}if(parent!==self)parent.postMessage({alert:false},location.origin)}busy=false}
 let lastCount=+mem.get("count")||0;
 function event(name,d){
   if(name==="FollowersUpdated"){const c=+(d.followersCount??d.followers_count)||0,up=d.followed===true||(d.followed===undefined||d.followed===null)&&(!lastCount||c>lastCount);if(c){lastCount=c;mem.set("count",c)}if(up&&d.followed!==false)add("follow",{name:d.username||"",count:c})}
@@ -83,5 +83,5 @@ function connect(){const k=SETTINGS.chatKeys[ki%SETTINGS.chatKeys.length],w=new 
 function dbg(x){if(!P.has("debug"))return;$("dbg").style.display="block";$("dbg").textContent="Alerts: "+(ok?"connected":"not connected")+(x?" | "+x:"")}
 dbg();
 if(P.has("sizing")){document.body.classList.add("sizing");document.fonts.ready.then(()=>{fill("sub",{name:"Sizing mode",months:1});$("line").textContent="Resize this box, then swap the link";squeeze($("line"));V.sub.i.className="now";still()})}
-else if(P.has("demo"))(async()=>{document.body.style.background="linear-gradient(#26303a,#0f1216)";addEventListener("pointerdown",()=>KINDS.forEach(k=>V[k].v.muted=false));await document.fonts.ready;for(;;)for(const k in SAMPLE)await play(k,SAMPLE[k])})();
+else if(P.has("demo"))(async()=>{document.body.style.background="linear-gradient(#26303a,#0f1216)";addEventListener("pointerdown",()=>KINDS.forEach(k=>V[k].v.muted=false));await document.fonts.ready;for(;;)for(const k in SAMPLE){parent.postMessage({alert:true},location.origin);await play(k,SAMPLE[k]);parent.postMessage({alert:false},location.origin);await sleep(1)}})();
 else P.has("hub")?google():YT||TT?ninja():connect();

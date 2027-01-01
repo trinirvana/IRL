@@ -15,6 +15,8 @@ let cur=null;function fitCard(){if(!P.has("fit")||!cur)return;const u=innerWidth
 addEventListener("resize",fitCard);
 function show(id,on){if(on){cur=id;fitCard()}$(id).classList.toggle("on",on)}
 // one thing on screen at a time
+// where an alert needs the same spot (TikTok), the quiz steps aside and gets its time back
+addEventListener("message",e=>{if(e.origin!==location.origin||!e.data||e.data.alert===undefined)return;document.body.classList.toggle("duck",e.data.alert);if(e.data.alert)dispatchEvent(new Event("duck"))});
 const queue=[];let busy=false;
 async function pump(){if(busy)return;busy=true;while(queue.length){const j=queue.shift();try{await j.run()}catch(e){console.error(e)}await sleep(DEMO?.4:2)}busy=false}
 function add(kind,run,first){if(queue.some(j=>j.kind===kind))return;first?queue.unshift({kind,run}):queue.push({kind,run});pump()}
@@ -25,9 +27,9 @@ async function quiz(){
   $("quiz").classList.remove("done");$("q").textContent=text;$("opts").replaceChildren(...opts.map((o,i)=>{const d=document.createElement("div");d.className="o"+(o.ok?" ok":"");d.append(document.createElement("i"),Object.assign(document.createElement("b"),{textContent:i+1}),Object.assign(document.createElement("span"),{textContent:o.t}),document.createElement("em"));return d}));
   $("f1").textContent=S.callToAction;$("f2").textContent="Fastest gets bonus points";
   round={opts,votes:new Map,start:Date.now(),secs};skip=false;show("quiz",true);
-  const end=round.start+secs*1000;
-  while(Date.now()<end&&!skip){const left=(end-Date.now())/1000;$("time").textContent=Math.ceil(left);$("bar").style.transform="scaleX("+left/secs+")";await sleep(.1)}
-  const r=round;round=null;$("time").textContent="";$("bar").style.transform="scaleX(0)";
+  let end=round.start+secs*1000;const more=()=>end+=7600;addEventListener("duck",more);
+  while(Date.now()<end&&!skip){const left=(end-Date.now())/1000;$("time").textContent=Math.ceil(left);$("bar").style.transform="scaleX("+Math.min(1,left/secs)+")";await sleep(.1)}
+  removeEventListener("duck",more);  const r=round;round=null;$("time").textContent="";$("bar").style.transform="scaleX(0)";
   const right=opts.findIndex(o=>o.ok),all=[...r.votes.values()],win=all.filter(v=>v.pick===right).sort((a,b)=>a.at-b.at);
   win.forEach((v,i)=>{const s=scores[v.id]||(scores[v.id]={n:v.name,p:0});s.n=v.name;s.p+=100+(i===0?50:i===1?30:i===2?10:0)});
   store.set("scores",scores);store.set("at",Date.now());
@@ -44,6 +46,7 @@ async function link(l){if(!l){l=S.links[li%S.links.length];store.set("li",++li)}
   const el=(t,c,x)=>Object.assign(document.createElement(t),{className:c,textContent:x});b.append(el("h2","silv",l.title),el("p","",l.text),...(l.action?[el("div",l.small?"a sm":"a",l.action)]:[]));
   const im=new Image;im.src=l.qr||"spin.webp";im.className=l.qr?"qr":"mk";$("lk").replaceChildren(b,im);
   try{await im.decode()}catch{}
+  const ac=b.querySelector(".a");if(ac){ac.style.fontSize="";await document.fonts.ready;const k=b.clientWidth/ac.offsetWidth;if(k<1)ac.style.fontSize=parseFloat(getComputedStyle(ac).fontSize)/parseFloat(getComputedStyle(b).fontSize)*k*.985+"em"}   // the link always stops before the QR code
   show("link",true);await sleep(DEMO?5:S.linkSeconds);show("link",false);await sleep(.5)}
 
 const cool={};
