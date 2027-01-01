@@ -1,6 +1,7 @@
 const P=new URLSearchParams(location.search),H=new URLSearchParams(location.hash.slice(1)),G={...SETTINGS.gps},$=i=>document.getElementById(i);
 for(const k of["hideMetres","mapDelaySeconds","zoom"])if(P.has(k))G[k]=+P.get(k);
 const MODE=P.get("mode")||"auto",SHOW=P.get("show")||"all",SIZE=P.has("sizing"),DEMO=P.has("demo");
+if(P.get("look")!=="box")document.body.classList.add("clean");
 if(SHOW==="stats")document.body.classList.add("nomap");if(SHOW==="map")document.body.classList.add("maponly");if(H.get("hr"))document.body.classList.add("hr");
 const rad=Math.PI/180,dist=(a,b)=>{const x=(b.lon-a.lon)*rad*Math.cos((a.lat+b.lat)/2*rad),y=(b.lat-a.lat)*rad;return Math.hypot(x,y)*6371008.8};
 const mem={get(k){try{return JSON.parse(localStorage.getItem("tng-"+k))}catch{return null}},set(k,v){try{localStorage.setItem("tng-"+k,JSON.stringify(v))}catch{}}};
@@ -17,13 +18,15 @@ function fix(p){ // {lat,lon,acc,spd (m/s),t}
   if(speed>5.6){fastFor+=dt;slowFor=0}else{slowFor+=dt;fastFor=0}if(fastFor>15)bike=true;if(slowFor>90)bike=false;     // over 20 km/h for 15 s: that's the bike
   last=p;fixes.push({lat:p.lat,lon:p.lon,at:Date.now()});if(fixes.length>4000)fixes.splice(0,1000)}
 const clock=s=>{s=Math.floor(s);const h=s/3600|0,m=(s%3600)/60|0;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s%60).padStart(2,"0")};
+// shrink to fit the box, and stay that size so it does not jump around
+let kfit=1;addEventListener("resize",()=>{kfit=1;fitBox()});function fitBox(){const e=$("p");kfit=Math.min(kfit,innerWidth*.985/e.offsetWidth,innerHeight*.985/e.offsetHeight);e.style.transform="translate(-50%,-50%) scale("+kfit+")"}document.fonts.ready.then(()=>{kfit=1;fitBox()});
 function paint(){const now=Date.now(),dt=tickAt?Math.min(5,(now-tickAt)/1000):0;tickAt=now;const fresh=now-lastFix<12e3;if(moving&&fresh)secs+=dt;if(!fresh&&lastFix){speed=0;moving=false}
   const run=MODE==="run"||MODE==="auto"&&!bike;
   if(run){const s=speed>.9?1000/speed:0,r=Math.round(s);$("v").textContent=s?(r/60|0)+":"+String(r%60).padStart(2,"0"):"--:--";$("unit").textContent="/km"}else{$("v").textContent=(speed<.6?0:speed*3.6).toFixed(1);$("unit").textContent="km/h"}
   $("km").textContent=km<100?km.toFixed(2):km.toFixed(1);$("tm").textContent=clock(secs);
   if(H.get("hr")&&now-hrAt>15e3&&!DEMO&&!SIZE){$("bpm").textContent="--";$("hr").classList.remove("beat")}
   if(lastFix&&now-lastFix>6e4)$("p").classList.remove("on");                                                     // no GPS for a minute: step aside
-  map();dbg()}
+  fitBox();map();dbg()}
 function heart(n){if(!(n>25&&n<240))return;hrAt=Date.now();document.body.classList.add("hr");$("bpm").textContent=Math.round(n);const e=$("hr");e.style.setProperty("--b",(60/n).toFixed(2)+"s");e.classList.add("beat")}
 // ---- small map, drawn by hand so it stays light on the phone
 const tiles=new Map,wx=(lon,z)=>(lon+180)/360*256*2**z,wy=(lat,z)=>(1-Math.log(Math.tan(lat*rad)+1/Math.cos(lat*rad))/Math.PI)/2*256*2**z;
@@ -48,7 +51,7 @@ let back=1,hnote="";
 function pulsoid(tok){const w=new WebSocket("wss://dev.pulsoid.net/api/v1/data/real_time?access_token="+encodeURIComponent(tok));w.onopen=()=>{back=1;hnote="connected, waiting for a beat"};w.onmessage=e=>{try{const d=JSON.parse(e.data);heart(d.data.heart_rate??d.data.heartRate);hnote=$("bpm").textContent+" bpm"}catch{}};w.onclose=()=>{hnote="not connected (check the token)";setTimeout(()=>pulsoid(tok),back*1000);back=Math.min(back*2,30)}}
 let note="";function dbg(){if(!P.has("debug")&&!SIZE)return;$("dbg").style.display="block";$("dbg").textContent="GPS ("+src+"): "+(Date.now()-real<15e3?"working":note||(src==="RealtimeIRL"?"no fresh location. Press Play in RealtimeIRL, and check you are outside your privacy zone":"waiting"))+(H.get("hr")?" | Heart rate: "+hnote:"")+(start&&!SIZE?" | map "+(hidden?"covered":"showing"):"")}
 let real=0;{const f=fix;fix=p=>{real=Date.now();if(!SIZE)f(p)}}
-if(DEMO){src="demo";document.body.style.background="linear-gradient(#26303a,#0f1216)";G.mapDelaySeconds=0;let t=0;const la=13.7420,lo=100.5420;const go=()=>{t++;const a=t/95;fix({lat:la+.0052*Math.sin(a),lon:lo+.0068*Math.cos(a*.9),acc:5,spd:(MODE==="bike"?9.6:3.75)+.25*Math.sin(t/7),t:Date.now()+t});heart(148+6*Math.sin(t/11))};G.hideMetres=0;speed=MODE==="bike"?9.6:3.75;if(MODE==="bike")bike=true;for(let i=0;i<150;i++){fixes.push({lat:la+.0052*Math.sin(i/95),lon:lo+.0068*Math.cos(i/95*.9),at:0})}t=150;km=6.42;secs=1934;go();setInterval(go,1000)}
+if(DEMO){src="demo";if(!P.has("bg"))document.body.style.background="linear-gradient(#26303a,#0f1216)";G.mapDelaySeconds=0;let t=0;const la=13.7420,lo=100.5420;const go=()=>{t++;const a=t/95;fix({lat:la+.0052*Math.sin(a),lon:lo+.0068*Math.cos(a*.9),acc:5,spd:(MODE==="bike"?9.6:3.75)+.25*Math.sin(t/7),t:Date.now()+t});heart(148+6*Math.sin(t/11))};G.hideMetres=0;speed=MODE==="bike"?9.6:3.75;if(MODE==="bike")bike=true;for(let i=0;i<150;i++){fixes.push({lat:la+.0052*Math.sin(i/95),lon:lo+.0068*Math.cos(i/95*.9),at:0})}t=150;km=6.42;secs=1934;go();setInterval(go,1000)}
 else{if(SIZE){document.body.classList.add("sizing");$("p").classList.add("on");$("m").classList.add("hide");km=6.42;secs=1934;speed=3.8;if(H.get("hr"))$("bpm").textContent="152"}
   H.get("rt")?realtime(H.get("rt")):phone();if(H.get("hr"))pulsoid(H.get("hr"))}
 if(SIZE){paint();setInterval(()=>{dbg()},1000)}else{paint();setInterval(paint,1000)}

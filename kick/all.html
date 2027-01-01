@@ -8,7 +8,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:transparent}iframe{pos
 </style></head><body><script>
 const P=new URLSearchParams(location.search),H=new URLSearchParams(location.hash.slice(1)),src=P.get("chat")||"kick",tt=src==="tiktok",key=H.get("key"),off=(P.get("off")||"").split(","),mode=P.has("sizing")?"sizing=1":P.has("demo")?"demo=1":"";
 const zw=P.get("layout")==="zwift";if(tt)document.body.className="tt";if(zw)document.body.className="zwift";if(P.has("sizing"))document.body.classList.add("sizing");if(P.has("demo"))document.body.style.background="linear-gradient(#26303a,#0f1216)";
-const c=src==="kick"?"":"chat="+src,keep=n=>{const v=H.get(n);return v?n+"="+encodeURIComponent(v):""},q=(p,a,h=[])=>p+"?"+[...a,"v=10"].filter(Boolean).join("&")+(h.filter(Boolean).length?"#"+h.filter(Boolean).join("&"):"");
+const c=src==="kick"?"":"chat="+src,keep=n=>{const v=H.get(n);return v?n+"="+encodeURIComponent(v):""},q=(p,a,h=[])=>p+"?"+[...a,"v=12"].filter(Boolean).join("&")+(h.filter(Boolean).length?"#"+h.filter(Boolean).join("&"):"");
 function add(id,u){if(off.includes(id))return;const f=document.createElement("iframe");f.id=id;f.allow="autoplay; geolocation";f.title=id;f.src=u;document.body.append(f)}
 // with a Google key only the quiz talks to Google, and shares what it hears with the chat box and alerts
 if(!tt)add("chat",q("chat.html",[c,key&&"hub=1",mode],[keep("session")]));
